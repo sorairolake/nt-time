@@ -49,7 +49,7 @@ features = ["derive"]
 optional = true
 
 [dev-dependencies]
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 clap = { version = "4.6.9", features = ["derive"] }
 proptest = "1.12.0"
 proptest-derive = "0.9.0"
