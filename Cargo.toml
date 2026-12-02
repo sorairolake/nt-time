@@ -38,7 +38,7 @@ required-features = ["dos-date-time"]
 
 [dependencies]
 dos-date-time = { version = "0.3.0", default-features = false, optional = true }
-jiff = { version = "1.0.2", default-features = false, optional = true }
+jiff = { version = "1.0.3", default-features = false, optional = true }
 rand = { version = "0.10.4", default-features = false, optional = true }
 time = { version = "0.3.55", default-features = false }
 
