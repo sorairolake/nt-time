@@ -968,12 +968,20 @@ mod tests {
             FileTime::from_unix_time_nanos(1_833_029_933_770_955_161_500).unwrap(),
             FileTime::MAX
         );
+        assert_eq!(
+            FileTime::from_unix_time_nanos(1_833_029_933_770_955_161_501).unwrap(),
+            FileTime::MAX
+        );
+        assert_eq!(
+            FileTime::from_unix_time_nanos(1_833_029_933_770_955_161_599).unwrap(),
+            FileTime::MAX
+        );
     }
 
     #[cfg(feature = "std")]
     #[proptest]
     fn from_unix_time_nanos_roundtrip(
-        #[strategy(-11_644_473_600_000_000_000..=1_833_029_933_770_955_161_500_i128)] ts: i128,
+        #[strategy(-11_644_473_600_000_000_000..=1_833_029_933_770_955_161_599_i128)] ts: i128,
     ) {
         prop_assert!(FileTime::from_unix_time_nanos(ts).is_ok());
     }
