@@ -99,10 +99,9 @@ impl FileTime {
     /// [Unix time]: https://en.wikipedia.org/wiki/Unix_time
     pub fn from_unix_time_secs(secs: i64) -> Result<Self, FileTimeRangeError> {
         let duration = secs
-            .checked_add_unsigned(Self::UNIX_EPOCH.to_duration().as_secs())
+            .checked_add(11_644_473_600)
             .ok_or(FileTimeRangeErrorKind::Overflow)?;
-        let duration = u64::try_from(duration).map_err(|_| FileTimeRangeErrorKind::Negative)?;
-        let ft = duration
+        let ft = u64::try_from(duration).map_err(|_| FileTimeRangeErrorKind::Negative)?
             .checked_mul(FILE_TIMES_PER_SEC)
             .ok_or(FileTimeRangeErrorKind::Overflow)?;
         Ok(Self::new(ft))
@@ -226,7 +225,7 @@ impl FileTime {
     /// [Unix time]: https://en.wikipedia.org/wiki/Unix_time
     pub fn from_unix_time_nanos(nanos: i128) -> Result<Self, FileTimeRangeError> {
         let duration = nanos
-            .checked_add_unsigned(Self::UNIX_EPOCH.to_duration().as_nanos())
+            .checked_add(11_644_473_600_000_000_000)
             .ok_or(FileTimeRangeErrorKind::Overflow)?;
         let ft = duration.div_euclid(100);
         match u64::try_from(ft) {
