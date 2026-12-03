@@ -37,6 +37,11 @@ project adheres to https://semver.org/[Semantic Versioning].
 * Remove `FileTime::from_ne_bytes` ({pull-request-url}/600[#600])
 * Remove `FileTime::to_ne_bytes` ({pull-request-url}/600[#600])
 
+=== Fixed
+
+* Change the upper limit for the parameter of `FileTime::from_unix_time_nanos`
+  ({pull-request-url}/632[#632])
+
 == {compare-url}/v0.14.0\...v0.15.0[0.15.0] - 2026-02-28
 
 === Changed
