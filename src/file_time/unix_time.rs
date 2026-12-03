@@ -11,6 +11,17 @@ use core::time::Duration;
 use super::{FILE_TIMES_PER_SEC, FileTime};
 use crate::error::{FileTimeRangeError, FileTimeRangeErrorKind};
 
+// TODO: use `u64::strict_cast_signed()` when stable.
+//
+// - <https://github.com/rust-lang/rust/issues/154650>
+const UNIX_EPOCH_AS_FILE_TIME_SECS: i64 =
+    FileTime::UNIX_EPOCH.to_duration().as_secs().cast_signed();
+// TODO: use `u64::strict_cast_signed()` when stable.
+//
+// - <https://github.com/rust-lang/rust/issues/154650>
+const UNIX_EPOCH_AS_FILE_TIME_NANOS: i128 =
+    FileTime::UNIX_EPOCH.to_duration().as_nanos().cast_signed();
+
 impl FileTime {
     /// Creates a `FileTime` with the given [Unix time] in seconds and
     /// additional nanoseconds.
@@ -58,9 +69,10 @@ impl FileTime {
     ///
     /// [Unix time]: https://en.wikipedia.org/wiki/Unix_time
     pub fn from_unix_time(secs: i64, nanos: u32) -> Result<Self, FileTimeRangeError> {
-        Self::from_unix_time_secs(secs)?
+        let ft = Self::from_unix_time_secs(secs)?
             .checked_add(Duration::from_nanos(nanos.into()))
-            .ok_or_else(|| FileTimeRangeErrorKind::Overflow.into())
+            .ok_or(FileTimeRangeErrorKind::Overflow)?;
+        Ok(ft)
     }
 
     /// Creates a `FileTime` with the given [Unix time] in seconds.
@@ -101,7 +113,8 @@ impl FileTime {
         let duration = secs
             .checked_add(11_644_473_600)
             .ok_or(FileTimeRangeErrorKind::Overflow)?;
-        let ft = u64::try_from(duration).map_err(|_| FileTimeRangeErrorKind::Negative)?
+        let ft = u64::try_from(duration)
+            .map_err(|_| FileTimeRangeErrorKind::Negative)?
             .checked_mul(FILE_TIMES_PER_SEC)
             .ok_or(FileTimeRangeErrorKind::Overflow)?;
         Ok(Self::new(ft))
@@ -227,8 +240,7 @@ impl FileTime {
         let duration = nanos
             .checked_add(11_644_473_600_000_000_000)
             .ok_or(FileTimeRangeErrorKind::Overflow)?;
-        let ft = duration.div_euclid(100);
-        match u64::try_from(ft) {
+        match u64::try_from(duration.div_euclid(100)) {
             Ok(ft) => Ok(Self::new(ft)),
             Err(_) if ft.is_positive() => Err(FileTimeRangeErrorKind::Overflow.into()),
             Err(_) => Err(FileTimeRangeErrorKind::Negative.into()),
