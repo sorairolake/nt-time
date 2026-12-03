@@ -235,7 +235,7 @@ impl FileTime {
         }
     }
 
-    #[expect(clippy::missing_panics_doc)]
+    #[expect(clippy::cast_possible_truncation)]
     /// Returns [Unix time] in seconds and additional nanoseconds representing
     /// the same date and time as this `FileTime`.
     ///
@@ -258,7 +258,7 @@ impl FileTime {
     ///
     /// [Unix time]: https://en.wikipedia.org/wiki/Unix_time
     #[must_use]
-    pub fn to_unix_time(self) -> (i64, u32) {
+    pub const fn to_unix_time(self) -> (i64, u32) {
         let (secs, subsec_nanos) = (
             self.to_unix_time_secs(),
             // TODO: use `u64::truncate()` when stable.
@@ -381,7 +381,8 @@ impl FileTime {
     /// [Unix time]: https://en.wikipedia.org/wiki/Unix_time
     #[must_use]
     pub fn to_unix_time_nanos(self) -> i128 {
-        // TODO: use `u64::widen()` and `u128::strict_cast_signed()` when stable.
+        // TODO: use `u64::widen()` and `u128::strict_cast_signed()` when
+        // stable.
         //
         // - <https://github.com/rust-lang/rust/issues/154330>
         // - <https://github.com/rust-lang/rust/issues/154650>
@@ -1049,6 +1050,11 @@ mod tests {
     }
 
     #[test]
+    const fn to_unix_time_is_const_fn() {
+        const _: (i64, u32) = FileTime::UNIX_EPOCH.to_unix_time();
+    }
+
+    #[test]
     fn to_unix_time_secs() {
         assert_eq!(FileTime::NT_TIME_EPOCH.to_unix_time_secs(), -11_644_473_600);
         assert_eq!(FileTime::new(1).to_unix_time_secs(), -11_644_473_600);
@@ -1106,6 +1112,11 @@ mod tests {
     fn to_unix_time_secs_roundtrip(ft: FileTime) {
         let ts = ft.to_unix_time_secs();
         prop_assert!((-11_644_473_600..=1_833_029_933_770).contains(&ts));
+    }
+
+    #[test]
+    const fn to_unix_time_secs_is_const_fn() {
+        const _: i64 = FileTime::UNIX_EPOCH.to_unix_time_secs();
     }
 
     #[test]
