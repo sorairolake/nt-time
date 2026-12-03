@@ -242,7 +242,7 @@ impl FileTime {
             .ok_or(FileTimeRangeErrorKind::Overflow)?;
         match u64::try_from(duration.div_euclid(100)) {
             Ok(ft) => Ok(Self::new(ft)),
-            Err(_) if ft.is_positive() => Err(FileTimeRangeErrorKind::Overflow.into()),
+            Err(_) if duration.is_positive() => Err(FileTimeRangeErrorKind::Overflow.into()),
             Err(_) => Err(FileTimeRangeErrorKind::Negative.into()),
         }
     }
