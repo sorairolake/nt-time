@@ -117,7 +117,7 @@ impl FileTime {
     /// );
     /// ```
     #[must_use]
-    pub fn to_duration(self) -> Duration {
+    pub const fn to_duration(self) -> Duration {
         // TODO: use `u64::widen()` when stable.
         //
         // - <https://github.com/rust-lang/rust/issues/154330>
@@ -343,6 +343,11 @@ mod tests {
             FileTime::MAX.to_duration(),
             Duration::new(1_844_674_407_370, 955_161_500)
         );
+    }
+
+    #[test]
+    const fn to_duration_is_const_fn() {
+        const _: Duration = FileTime::NT_TIME_EPOCH.to_duration();
     }
 
     #[test]
