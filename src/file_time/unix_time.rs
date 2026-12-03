@@ -220,7 +220,7 @@ impl FileTime {
     /// // Before `1601-01-01 00:00:00 UTC`.
     /// assert!(FileTime::from_unix_time_nanos(-11_644_473_600_000_000_001).is_err());
     /// // After `+60056-05-28 05:36:10.955161500 UTC`.
-    /// assert!(FileTime::from_unix_time_nanos(1_833_029_933_770_955_161_501).is_err());
+    /// assert!(FileTime::from_unix_time_nanos(1_833_029_933_770_955_161_600).is_err());
     /// ```
     ///
     /// [Unix time]: https://en.wikipedia.org/wiki/Unix_time
@@ -981,7 +981,7 @@ mod tests {
     #[test]
     fn from_unix_time_nanos_with_too_big_date_time() {
         assert_eq!(
-            FileTime::from_unix_time_nanos(1_833_029_933_770_955_161_501).unwrap_err(),
+            FileTime::from_unix_time_nanos(1_833_029_933_770_955_161_600).unwrap_err(),
             FileTimeRangeErrorKind::Overflow.into()
         );
         assert_eq!(
@@ -993,7 +993,7 @@ mod tests {
     #[cfg(feature = "std")]
     #[proptest]
     fn from_unix_time_nanos_with_too_big_date_time_roundtrip(
-        #[strategy(1_833_029_933_770_955_161_501_i128..)] ts: i128,
+        #[strategy(1_833_029_933_770_955_161_600_i128..)] ts: i128,
     ) {
         prop_assert_eq!(
             FileTime::from_unix_time_nanos(ts).unwrap_err(),
