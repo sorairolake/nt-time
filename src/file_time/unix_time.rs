@@ -224,14 +224,14 @@ impl FileTime {
     ///
     /// [Unix time]: https://en.wikipedia.org/wiki/Unix_time
     pub fn from_unix_time_nanos(nanos: i128) -> Result<Self, FileTimeRangeError> {
-        if nanos <= 1_833_029_933_770_955_161_500 {
-            let ft = (nanos + 11_644_473_600_000_000_000)
-                .div_euclid(100)
-                .try_into()
-                .map_err(|_| FileTimeRangeErrorKind::Negative)?;
-            Ok(Self::new(ft))
-        } else {
-            Err(FileTimeRangeErrorKind::Overflow.into())
+        let nanos = nanos
+            .checked_add_unsigned(Self::UNIX_EPOCH.to_duration().as_nanos())
+            .ok_or(FileTimeRangeErrorKind::Overflow)?;
+        let ft = nanos.div_euclid(100);
+        match u64::try_from(ft) {
+            Ok(ft) => Ok(Self::new(ft)),
+            Err(_) if ft.is_positive() => Err(FileTimeRangeErrorKind::Overflow.into()),
+            Err(_) => Err(FileTimeRangeErrorKind::Negative.into()),
         }
     }
 
