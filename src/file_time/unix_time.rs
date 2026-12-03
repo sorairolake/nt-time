@@ -111,7 +111,7 @@ impl FileTime {
     /// [Unix time]: https://en.wikipedia.org/wiki/Unix_time
     pub fn from_unix_time_secs(secs: i64) -> Result<Self, FileTimeRangeError> {
         let duration = secs
-            .checked_add(11_644_473_600)
+            .checked_add(UNIX_EPOCH_AS_FILE_TIME_SECS)
             .ok_or(FileTimeRangeErrorKind::Overflow)?;
         let ft = u64::try_from(duration)
             .map_err(|_| FileTimeRangeErrorKind::Negative)?
@@ -238,7 +238,7 @@ impl FileTime {
     /// [Unix time]: https://en.wikipedia.org/wiki/Unix_time
     pub fn from_unix_time_nanos(nanos: i128) -> Result<Self, FileTimeRangeError> {
         let duration = nanos
-            .checked_add(11_644_473_600_000_000_000)
+            .checked_add(UNIX_EPOCH_AS_FILE_TIME_NANOS)
             .ok_or(FileTimeRangeErrorKind::Overflow)?;
         match u64::try_from(duration.div_euclid(100)) {
             Ok(ft) => Ok(Self::new(ft)),
@@ -301,7 +301,7 @@ impl FileTime {
         // TODO: use `u64::strict_cast_signed()` when stable.
         //
         // - <https://github.com/rust-lang/rust/issues/154650>
-        (self.to_raw() / FILE_TIMES_PER_SEC).cast_signed() - 11_644_473_600
+        (self.to_raw() / FILE_TIMES_PER_SEC).cast_signed() - UNIX_EPOCH_AS_FILE_TIME_SECS
     }
 
     #[expect(clippy::cast_possible_truncation)]
@@ -398,7 +398,7 @@ impl FileTime {
         //
         // - <https://github.com/rust-lang/rust/issues/154330>
         // - <https://github.com/rust-lang/rust/issues/154650>
-        (i128::from(self.to_raw()) * 100) - 11_644_473_600_000_000_000
+        (i128::from(self.to_raw()) * 100) - UNIX_EPOCH_AS_FILE_TIME_NANOS
     }
 }
 
