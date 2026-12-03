@@ -240,11 +240,14 @@ impl FileTime {
         let duration = nanos
             .checked_add(UNIX_EPOCH_AS_FILE_TIME_NANOS)
             .ok_or(FileTimeRangeErrorKind::Overflow)?;
-        match u64::try_from(duration.div_euclid(100)) {
-            Ok(ft) => Ok(Self::new(ft)),
-            Err(_) if duration.is_positive() => Err(FileTimeRangeErrorKind::Overflow.into()),
-            Err(_) => Err(FileTimeRangeErrorKind::Negative.into()),
-        }
+        let ft = u64::try_from(duration.div_euclid(100)).map_err(|_| {
+            if duration.is_negative() {
+                FileTimeRangeErrorKind::Negative
+            } else {
+                FileTimeRangeErrorKind::Overflow
+            }
+        })?;
+        Ok(Self::new(ft))
     }
 
     #[expect(clippy::cast_possible_truncation)]
