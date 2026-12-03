@@ -269,7 +269,6 @@ impl FileTime {
         (secs, subsec_nanos)
     }
 
-    #[expect(clippy::missing_panics_doc)]
     /// Returns [Unix time] in seconds representing the same date and time as
     /// this `FileTime`.
     ///
@@ -286,14 +285,14 @@ impl FileTime {
     ///
     /// [Unix time]: https://en.wikipedia.org/wiki/Unix_time
     #[must_use]
-    pub fn to_unix_time_secs(self) -> i64 {
+    pub const fn to_unix_time_secs(self) -> i64 {
         // TODO: use `u64::strict_cast_signed()` when stable.
         //
         // - <https://github.com/rust-lang/rust/issues/154650>
         (self.to_raw() / FILE_TIMES_PER_SEC).cast_signed() - 11_644_473_600
     }
 
-    #[expect(clippy::missing_panics_doc)]
+    #[expect(clippy::cast_possible_truncation)]
     /// Returns [Unix time] in milliseconds which represents the same date and
     /// time as this `FileTime`.
     ///
@@ -323,7 +322,7 @@ impl FileTime {
         self.to_unix_time_nanos().div_euclid(1_000_000) as i64
     }
 
-    #[expect(clippy::missing_panics_doc)]
+    #[expect(clippy::cast_possible_truncation)]
     /// Returns [Unix time] in microseconds representing the same date and time
     /// as this `FileTime`.
     ///
