@@ -382,6 +382,10 @@ impl FileTime {
     /// [Unix time]: https://en.wikipedia.org/wiki/Unix_time
     #[must_use]
     pub fn to_unix_time_nanos(self) -> i128 {
+        // TODO: use `u64::widen()` and `u128::strict_cast_signed()` when stable.
+        //
+        // - <https://github.com/rust-lang/rust/issues/154330>
+        // - <https://github.com/rust-lang/rust/issues/154650>
         (i128::from(self.to_raw()) * 100) - 11_644_473_600_000_000_000
     }
 }
