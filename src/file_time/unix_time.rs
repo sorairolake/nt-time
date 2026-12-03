@@ -142,6 +142,9 @@ impl FileTime {
     ///
     /// [Unix time]: https://en.wikipedia.org/wiki/Unix_time
     pub fn from_unix_time_millis(millis: i64) -> Result<Self, FileTimeRangeError> {
+        // TODO: use `i64::widen()` when stable.
+        //
+        // - <https://github.com/rust-lang/rust/issues/154330>
         let nanos = i128::from(millis) * 1_000_000;
         Self::from_unix_time_nanos(nanos)
     }
@@ -181,6 +184,9 @@ impl FileTime {
     ///
     /// [Unix time]: https://en.wikipedia.org/wiki/Unix_time
     pub fn from_unix_time_micros(micros: i64) -> Result<Self, FileTimeRangeError> {
+        // TODO: use `i64::widen()` when stable.
+        //
+        // - <https://github.com/rust-lang/rust/issues/154330>
         let nanos = i128::from(micros) * 1000;
         Self::from_unix_time_nanos(nanos)
     }
@@ -255,7 +261,10 @@ impl FileTime {
     pub fn to_unix_time(self) -> (i64, u32) {
         let (secs, subsec_nanos) = (
             self.to_unix_time_secs(),
-            u32::try_from((self.to_raw() % FILE_TIMES_PER_SEC) * 100).unwrap(),
+            // TODO: use `u64::truncate()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154330>
+            ((self.to_raw() % FILE_TIMES_PER_SEC) * 100) as u32,
         );
         (secs, subsec_nanos)
     }
@@ -278,7 +287,10 @@ impl FileTime {
     /// [Unix time]: https://en.wikipedia.org/wiki/Unix_time
     #[must_use]
     pub fn to_unix_time_secs(self) -> i64 {
-        i64::try_from(self.to_raw() / FILE_TIMES_PER_SEC).unwrap() - 11_644_473_600
+        // TODO: use `u64::strict_cast_signed()` when stable.
+        //
+        // - <https://github.com/rust-lang/rust/issues/154650>
+        (self.to_raw() / FILE_TIMES_PER_SEC).cast_signed() - 11_644_473_600
     }
 
     #[expect(clippy::missing_panics_doc)]
@@ -305,10 +317,10 @@ impl FileTime {
     /// [Unix time]: https://en.wikipedia.org/wiki/Unix_time
     #[must_use]
     pub fn to_unix_time_millis(self) -> i64 {
-        self.to_unix_time_nanos()
-            .div_euclid(1_000_000)
-            .try_into()
-            .unwrap()
+        // TODO: use `i128::truncate()` when stable.
+        //
+        // - <https://github.com/rust-lang/rust/issues/154330>
+        self.to_unix_time_nanos().div_euclid(1_000_000) as i64
     }
 
     #[expect(clippy::missing_panics_doc)]
@@ -338,10 +350,10 @@ impl FileTime {
     /// [Unix time]: https://en.wikipedia.org/wiki/Unix_time
     #[must_use]
     pub fn to_unix_time_micros(self) -> i64 {
-        self.to_unix_time_nanos()
-            .div_euclid(1000)
-            .try_into()
-            .unwrap()
+        // TODO: use `i128::truncate()` when stable.
+        //
+        // - <https://github.com/rust-lang/rust/issues/154330>
+        self.to_unix_time_nanos().div_euclid(1000) as i64
     }
 
     /// Returns [Unix time] in nanoseconds representing the same date and time
