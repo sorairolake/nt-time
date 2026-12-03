@@ -98,13 +98,14 @@ impl FileTime {
     ///
     /// [Unix time]: https://en.wikipedia.org/wiki/Unix_time
     pub fn from_unix_time_secs(secs: i64) -> Result<Self, FileTimeRangeError> {
-        if secs <= 1_833_029_933_770 {
-            let duration = u64::try_from(secs + 11_644_473_600)
-                .map_err(|_| FileTimeRangeErrorKind::Negative)?;
-            Ok(Self::new(duration * FILE_TIMES_PER_SEC))
-        } else {
-            Err(FileTimeRangeErrorKind::Overflow.into())
-        }
+        let duration = secs
+            .checked_add_unsigned(Self::UNIX_EPOCH.to_duration().as_secs())
+            .ok_or(FileTimeRangeErrorKind::Overflow)?;
+        let duration = u64::try_from(duration).map_err(|_| FileTimeRangeErrorKind::Negative)?;
+        let ft = duration
+            .checked_mul(FILE_TIMES_PER_SEC)
+            .ok_or(FileTimeRangeErrorKind::Overflow)?;
+        Ok(Self::new(ft))
     }
 
     /// Creates a `FileTime` with the given [Unix time] in milliseconds.
@@ -224,10 +225,10 @@ impl FileTime {
     ///
     /// [Unix time]: https://en.wikipedia.org/wiki/Unix_time
     pub fn from_unix_time_nanos(nanos: i128) -> Result<Self, FileTimeRangeError> {
-        let nanos = nanos
+        let duration = nanos
             .checked_add_unsigned(Self::UNIX_EPOCH.to_duration().as_nanos())
             .ok_or(FileTimeRangeErrorKind::Overflow)?;
-        let ft = nanos.div_euclid(100);
+        let ft = duration.div_euclid(100);
         match u64::try_from(ft) {
             Ok(ft) => Ok(Self::new(ft)),
             Err(_) if ft.is_positive() => Err(FileTimeRangeErrorKind::Overflow.into()),
