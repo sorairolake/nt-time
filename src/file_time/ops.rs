@@ -181,14 +181,14 @@ impl Add<time::SignedDuration> for FileTime {
 }
 
 #[cfg(feature = "jiff")]
-impl Add<Span> for FileTime {
+impl Add<jiff::SignedDuration> for FileTime {
     type Output = Self;
 
-    fn add(self, rhs: Span) -> Self::Output {
+    fn add(self, rhs: jiff::SignedDuration) -> Self::Output {
         if rhs.is_positive() {
-            self + Duration::try_from(rhs.abs()).unwrap()
+            self + rhs.unsigned_abs()
         } else {
-            self - Duration::try_from(rhs.abs()).unwrap()
+            self - rhs.unsigned_abs()
         }
     }
 }
@@ -206,8 +206,8 @@ impl AddAssign<time::SignedDuration> for FileTime {
 }
 
 #[cfg(feature = "jiff")]
-impl AddAssign<Span> for FileTime {
-    fn add_assign(&mut self, rhs: Span) {
+impl AddAssign<jiff::SignedDuration> for FileTime {
+    fn add_assign(&mut self, rhs: jiff::SignedDuration) {
         *self = *self + rhs;
     }
 }
@@ -242,14 +242,14 @@ impl Sub<time::SignedDuration> for FileTime {
 }
 
 #[cfg(feature = "jiff")]
-impl Sub<Span> for FileTime {
+impl Sub<jiff::SignedDuration> for FileTime {
     type Output = Self;
 
-    fn sub(self, rhs: Span) -> Self::Output {
+    fn sub(self, rhs: jiff::SignedDuration) -> Self::Output {
         if rhs.is_positive() {
-            self - Duration::try_from(rhs.abs()).unwrap()
+            self - rhs.unsigned_abs()
         } else {
-            self + Duration::try_from(rhs.abs()).unwrap()
+            self + rhs.unsigned_abs()
         }
     }
 }
@@ -319,8 +319,8 @@ impl SubAssign<time::SignedDuration> for FileTime {
 }
 
 #[cfg(feature = "jiff")]
-impl SubAssign<Span> for FileTime {
-    fn sub_assign(&mut self, rhs: Span) {
+impl SubAssign<jiff::SignedDuration> for FileTime {
+    fn sub_assign(&mut self, rhs: jiff::SignedDuration) {
         *self = *self - rhs;
     }
 }
