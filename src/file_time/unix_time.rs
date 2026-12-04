@@ -396,11 +396,9 @@ impl FileTime {
     /// [Unix time]: https://en.wikipedia.org/wiki/Unix_time
     #[must_use]
     pub const fn to_unix_time_nanos(self) -> i128 {
-        // TODO: use `u64::widen()` and `u128::strict_cast_signed()` when
-        // stable.
+        // TODO: use `u64::strict_cast()` when stable.
         //
-        // - <https://github.com/rust-lang/rust/issues/154330>
-        // - <https://github.com/rust-lang/rust/issues/154650>
+        // - <https://github.com/rust-lang/rust/issues/157388>
         (self.to_raw() as i128 * 100) - UNIX_EPOCH_AS_FILE_TIME_NANOS
     }
 }
