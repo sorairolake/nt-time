@@ -49,7 +49,8 @@ impl FileTime {
         // TODO: use `u128::checked_truncate()` when stable.
         //
         // - <https://github.com/rust-lang/rust/issues/154330>
-        let ft = u64::try_from(duration.as_nanos() / 100)
+        let ft = (duration.as_nanos() / 100)
+            .try_into()
             .map_err(|_| FileTimeRangeErrorKind::Overflow)?;
         Ok(Self::new(ft))
     }
