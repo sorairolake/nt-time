@@ -10,10 +10,7 @@ use core::time::Duration;
 #[cfg(feature = "std")]
 use std::time::SystemTime;
 
-use nt_time::{
-    FileTime,
-    time::{macros::utc_datetime},
-};
+use nt_time::{FileTime, time::macros::utc_datetime};
 use test::Bencher;
 
 #[bench]
@@ -135,5 +132,7 @@ fn sub_jiff_timestamp_from_file_time(b: &mut Bencher) {
 #[cfg(feature = "jiff")]
 #[bench]
 fn sub_file_time_from_jiff_timestamp(b: &mut Bencher) {
-    b.iter(|| (jiff::Timestamp::MAX - jiff::SignedDuration::from_nanos(99)) - FileTime::NT_TIME_EPOCH);
+    b.iter(|| {
+        (jiff::Timestamp::MAX - jiff::SignedDuration::from_nanos(99)) - FileTime::NT_TIME_EPOCH
+    });
 }
