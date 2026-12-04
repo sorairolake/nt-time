@@ -647,8 +647,14 @@ mod tests {
         );
 
         assert_eq!(FileTime::MAX + jiff::SignedDuration::ZERO, FileTime::MAX);
-        assert_eq!(FileTime::MAX + jiff::SignedDuration::from_nanos(1), FileTime::MAX);
-        assert_eq!(FileTime::MAX + jiff::SignedDuration::from_nanos(99), FileTime::MAX);
+        assert_eq!(
+            FileTime::MAX + jiff::SignedDuration::from_nanos(1),
+            FileTime::MAX
+        );
+        assert_eq!(
+            FileTime::MAX + jiff::SignedDuration::from_nanos(99),
+            FileTime::MAX
+        );
     }
 
     #[cfg(feature = "jiff")]
@@ -662,8 +668,14 @@ mod tests {
     #[test]
     fn add_negative_jiff_signed_duration() {
         assert_eq!(FileTime::MAX + -jiff::SignedDuration::ZERO, FileTime::MAX);
-        assert_eq!(FileTime::MAX + jiff::SignedDuration::from_nanos(-1), FileTime::MAX);
-        assert_eq!(FileTime::MAX + jiff::SignedDuration::from_nanos(-99), FileTime::MAX);
+        assert_eq!(
+            FileTime::MAX + jiff::SignedDuration::from_nanos(-1),
+            FileTime::MAX
+        );
+        assert_eq!(
+            FileTime::MAX + jiff::SignedDuration::from_nanos(-99),
+            FileTime::MAX
+        );
         assert_eq!(
             FileTime::MAX + jiff::SignedDuration::from_nanos(-100),
             FileTime::new(u64::MAX - 1)
@@ -1054,8 +1066,14 @@ mod tests {
     #[test]
     fn sub_positive_jiff_signed_duration() {
         assert_eq!(FileTime::MAX - jiff::SignedDuration::ZERO, FileTime::MAX);
-        assert_eq!(FileTime::MAX - jiff::SignedDuration::from_nanos(1), FileTime::MAX);
-        assert_eq!(FileTime::MAX - jiff::SignedDuration::from_nanos(99), FileTime::MAX);
+        assert_eq!(
+            FileTime::MAX - jiff::SignedDuration::from_nanos(1),
+            FileTime::MAX
+        );
+        assert_eq!(
+            FileTime::MAX - jiff::SignedDuration::from_nanos(99),
+            FileTime::MAX
+        );
         assert_eq!(
             FileTime::MAX - jiff::SignedDuration::from_nanos(100),
             FileTime::new(u64::MAX - 1)
@@ -1103,8 +1121,14 @@ mod tests {
         );
 
         assert_eq!(FileTime::MAX - -jiff::SignedDuration::ZERO, FileTime::MAX);
-        assert_eq!(FileTime::MAX - jiff::SignedDuration::from_nanos(-1), FileTime::MAX);
-        assert_eq!(FileTime::MAX - jiff::SignedDuration::from_nanos(-99), FileTime::MAX);
+        assert_eq!(
+            FileTime::MAX - jiff::SignedDuration::from_nanos(-1),
+            FileTime::MAX
+        );
+        assert_eq!(
+            FileTime::MAX - jiff::SignedDuration::from_nanos(-99),
+            FileTime::MAX
+        );
     }
 
     #[cfg(feature = "jiff")]
@@ -1233,22 +1257,26 @@ mod tests {
     #[test]
     fn sub_jiff_timestamp_from_file_time() {
         assert_eq!(
-            FileTime::new(2_650_466_808_009_999_999) - (jiff::Timestamp::MAX - jiff::SignedDuration::from_nanos(99)),
+            FileTime::new(2_650_466_808_009_999_999)
+                - (jiff::Timestamp::MAX - jiff::SignedDuration::from_nanos(99)),
             jiff::SignedDuration::ZERO
         );
         assert_eq!(
             FileTime::new(2_650_466_808_009_999_999)
-                - ((jiff::Timestamp::MAX - jiff::SignedDuration::from_nanos(99)) - jiff::SignedDuration::from_nanos(1)),
+                - ((jiff::Timestamp::MAX - jiff::SignedDuration::from_nanos(99))
+                    - jiff::SignedDuration::from_nanos(1)),
             jiff::SignedDuration::from_nanos(1)
         );
         assert_eq!(
             FileTime::new(2_650_466_808_009_999_999)
-                - ((jiff::Timestamp::MAX - jiff::SignedDuration::from_nanos(99)) - jiff::SignedDuration::from_nanos(99)),
+                - ((jiff::Timestamp::MAX - jiff::SignedDuration::from_nanos(99))
+                    - jiff::SignedDuration::from_nanos(99)),
             jiff::SignedDuration::from_nanos(99)
         );
         assert_eq!(
             FileTime::new(2_650_466_808_009_999_999)
-                - ((jiff::Timestamp::MAX - jiff::SignedDuration::from_nanos(99)) - jiff::SignedDuration::from_nanos(100)),
+                - ((jiff::Timestamp::MAX - jiff::SignedDuration::from_nanos(99))
+                    - jiff::SignedDuration::from_nanos(100)),
             jiff::SignedDuration::from_nanos(100)
         );
         assert_eq!(
@@ -1262,12 +1290,14 @@ mod tests {
     #[test]
     fn sub_file_time_from_jiff_timestamp() {
         assert_eq!(
-            (jiff::Timestamp::MAX - jiff::SignedDuration::from_nanos(99)) - FileTime::new(2_650_466_808_009_999_999),
+            (jiff::Timestamp::MAX - jiff::SignedDuration::from_nanos(99))
+                - FileTime::new(2_650_466_808_009_999_999),
             jiff::SignedDuration::ZERO
         );
         assert_eq!(
             (jiff::Timestamp::MAX - jiff::SignedDuration::from_nanos(99))
-                - (FileTime::new(2_650_466_808_009_999_999) - jiff::SignedDuration::from_nanos(100)),
+                - (FileTime::new(2_650_466_808_009_999_999)
+                    - jiff::SignedDuration::from_nanos(100)),
             jiff::SignedDuration::from_nanos(100)
         );
         assert_eq!(
