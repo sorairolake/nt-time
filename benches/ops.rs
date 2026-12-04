@@ -55,13 +55,13 @@ fn add_negative_time_signed_duration(b: &mut Bencher) {
 
 #[cfg(feature = "jiff")]
 #[bench]
-fn add_positive_jiff_span(b: &mut Bencher) {
+fn add_positive_jiff_signed_duration(b: &mut Bencher) {
     b.iter(|| FileTime::NT_TIME_EPOCH + 100.nanoseconds());
 }
 
 #[cfg(feature = "jiff")]
 #[bench]
-fn add_negative_jiff_span(b: &mut Bencher) {
+fn add_negative_jiff_signed_duration(b: &mut Bencher) {
     b.iter(|| FileTime::MAX + -(100.nanoseconds()));
 }
 
@@ -87,13 +87,13 @@ fn sub_negative_time_signed_duration(b: &mut Bencher) {
 
 #[cfg(feature = "jiff")]
 #[bench]
-fn sub_positive_jiff_span(b: &mut Bencher) {
+fn sub_positive_jiff_signed_duration(b: &mut Bencher) {
     b.iter(|| FileTime::MAX - 100.nanoseconds());
 }
 
 #[cfg(feature = "jiff")]
 #[bench]
-fn sub_negative_jiff_span(b: &mut Bencher) {
+fn sub_negative_jiff_signed_duration(b: &mut Bencher) {
     b.iter(|| FileTime::NT_TIME_EPOCH - -(100.nanoseconds()));
 }
 

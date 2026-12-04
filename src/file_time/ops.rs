@@ -632,7 +632,7 @@ mod tests {
 
     #[cfg(feature = "jiff")]
     #[test]
-    fn add_positive_jiff_span() {
+    fn add_positive_jiff_signed_duration() {
         assert_eq!(
             FileTime::NT_TIME_EPOCH + Span::new(),
             FileTime::NT_TIME_EPOCH
@@ -658,13 +658,13 @@ mod tests {
     #[cfg(feature = "jiff")]
     #[test]
     #[should_panic]
-    fn add_positive_jiff_span_with_overflow() {
+    fn add_positive_jiff_signed_duration_with_overflow() {
         let _ = FileTime::MAX + 100.nanoseconds();
     }
 
     #[cfg(feature = "jiff")]
     #[test]
-    fn add_negative_jiff_span() {
+    fn add_negative_jiff_signed_duration() {
         assert_eq!(FileTime::MAX + -Span::new(), FileTime::MAX);
         assert_eq!(FileTime::MAX + -(1.nanosecond()), FileTime::MAX);
         assert_eq!(FileTime::MAX + -(99.nanoseconds()), FileTime::MAX);
@@ -690,7 +690,7 @@ mod tests {
     #[cfg(feature = "jiff")]
     #[test]
     #[should_panic]
-    fn add_negative_jiff_span_with_overflow() {
+    fn add_negative_jiff_signed_duration_with_overflow() {
         let _ = FileTime::NT_TIME_EPOCH + -(100.nanoseconds());
     }
 
@@ -837,7 +837,7 @@ mod tests {
 
     #[cfg(feature = "jiff")]
     #[test]
-    fn add_assign_positive_jiff_span() {
+    fn add_assign_positive_jiff_signed_duration() {
         {
             let mut ft = FileTime::NT_TIME_EPOCH;
             ft += Span::new();
@@ -879,14 +879,14 @@ mod tests {
     #[cfg(feature = "jiff")]
     #[test]
     #[should_panic]
-    fn add_assign_positive_jiff_span_with_overflow() {
+    fn add_assign_positive_jiff_signed_duration_with_overflow() {
         let mut ft = FileTime::MAX;
         ft += 100.nanoseconds();
     }
 
     #[cfg(feature = "jiff")]
     #[test]
-    fn add_assign_negative_jiff_span() {
+    fn add_assign_negative_jiff_signed_duration() {
         {
             let mut ft = FileTime::MAX;
             ft += -Span::new();
@@ -928,7 +928,7 @@ mod tests {
     #[cfg(feature = "jiff")]
     #[test]
     #[should_panic]
-    fn add_assign_negative_jiff_span_with_overflow() {
+    fn add_assign_negative_jiff_signed_duration_with_overflow() {
         let mut ft = FileTime::NT_TIME_EPOCH;
         ft += -(100.nanoseconds());
     }
@@ -1056,7 +1056,7 @@ mod tests {
 
     #[cfg(feature = "jiff")]
     #[test]
-    fn sub_positive_jiff_span() {
+    fn sub_positive_jiff_signed_duration() {
         assert_eq!(FileTime::MAX - Span::new(), FileTime::MAX);
         assert_eq!(FileTime::MAX - 1.nanosecond(), FileTime::MAX);
         assert_eq!(FileTime::MAX - 99.nanoseconds(), FileTime::MAX);
@@ -1082,13 +1082,13 @@ mod tests {
     #[cfg(feature = "jiff")]
     #[test]
     #[should_panic]
-    fn sub_positive_jiff_span_with_overflow() {
+    fn sub_positive_jiff_signed_duration_with_overflow() {
         let _ = FileTime::NT_TIME_EPOCH - 100.nanoseconds();
     }
 
     #[cfg(feature = "jiff")]
     #[test]
-    fn sub_negative_jiff_span() {
+    fn sub_negative_jiff_signed_duration() {
         assert_eq!(
             FileTime::NT_TIME_EPOCH - -Span::new(),
             FileTime::NT_TIME_EPOCH
@@ -1114,7 +1114,7 @@ mod tests {
     #[cfg(feature = "jiff")]
     #[test]
     #[should_panic]
-    fn sub_negative_jiff_span_with_overflow() {
+    fn sub_negative_jiff_signed_duration_with_overflow() {
         let _ = FileTime::MAX - -(100.nanoseconds());
     }
 
@@ -1423,7 +1423,7 @@ mod tests {
 
     #[cfg(feature = "jiff")]
     #[test]
-    fn sub_assign_positive_jiff_span() {
+    fn sub_assign_positive_jiff_signed_duration() {
         {
             let mut ft = FileTime::MAX;
             ft -= Span::new();
@@ -1465,14 +1465,14 @@ mod tests {
     #[cfg(feature = "jiff")]
     #[test]
     #[should_panic]
-    fn sub_assign_positive_jiff_span_with_overflow() {
+    fn sub_assign_positive_jiff_signed_duration_with_overflow() {
         let mut ft = FileTime::NT_TIME_EPOCH;
         ft -= 100.nanoseconds();
     }
 
     #[cfg(feature = "jiff")]
     #[test]
-    fn sub_assign_negative_jiff_span() {
+    fn sub_assign_negative_jiff_signed_duration() {
         {
             let mut ft = FileTime::NT_TIME_EPOCH;
             ft -= -Span::new();
@@ -1514,7 +1514,7 @@ mod tests {
     #[cfg(feature = "jiff")]
     #[test]
     #[should_panic]
-    fn sub_assign_negative_jiff_span_with_overflow() {
+    fn sub_assign_negative_jiff_signed_duration_with_overflow() {
         let mut ft = FileTime::MAX;
         ft -= -(100.nanoseconds());
     }
