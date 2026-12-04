@@ -11,8 +11,6 @@ use core::{
 #[cfg(feature = "std")]
 use std::time::SystemTime;
 
-use time::time::Timestamp;
-
 use super::FileTime;
 
 impl FileTime {
