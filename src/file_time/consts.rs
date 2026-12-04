@@ -72,7 +72,7 @@ impl FileTime {
     ///
     /// [`FileTimeToSystemTime`]: https://learn.microsoft.com/en-us/windows/win32/api/timezoneapi/nf-timezoneapi-filetimetosystemtime
     /// [Win32 API]: https://learn.microsoft.com/en-us/windows/win32/
-    pub const SIGNED_MAX: Self = Self::new(i64::MAX as u64);
+    pub const SIGNED_MAX: Self = Self::new(i64::MAX.cast_unsigned());
 
     /// The largest value that can be represented by the file time.
     ///
@@ -136,7 +136,7 @@ mod tests {
         );
         assert_eq!(
             FileTime::SIGNED_MAX.to_raw(),
-            u64::try_from(i64::MAX).unwrap()
+            i64::MAX.cast_unsigned()
         );
     }
 
