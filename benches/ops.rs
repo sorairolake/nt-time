@@ -10,7 +10,7 @@ use core::time::Duration;
 #[cfg(feature = "std")]
 use std::time::SystemTime;
 
-use nt_time::{FileTime, time::macros::utc_datetime};
+use nt_time::{FileTime, time::macros::timestamp};
 use test::Bencher;
 
 #[bench]
