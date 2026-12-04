@@ -82,7 +82,10 @@ impl FileTime {
     ///
     /// assert_eq!(FileTime::new(0), FileTime::NT_TIME_EPOCH);
     /// assert_eq!(FileTime::new(116_444_736_000_000_000), FileTime::UNIX_EPOCH);
-    /// assert_eq!(FileTime::new(i64::MAX.cast_unsigned()), FileTime::SIGNED_MAX);
+    /// assert_eq!(
+    ///     FileTime::new(i64::MAX.cast_unsigned()),
+    ///     FileTime::SIGNED_MAX
+    /// );
     /// assert_eq!(FileTime::new(u64::MAX), FileTime::MAX);
     /// ```
     #[must_use]
