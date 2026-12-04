@@ -11,8 +11,6 @@ use core::{
 #[cfg(feature = "std")]
 use std::time::SystemTime;
 
-#[cfg(feature = "jiff")]
-use jiff::Span;
 use time::UtcDateTime;
 
 use super::FileTime;
@@ -327,8 +325,6 @@ impl SubAssign<jiff::SignedDuration> for FileTime {
 
 #[cfg(test)]
 mod tests {
-    #[cfg(feature = "jiff")]
-    use jiff::ToSpan;
     #[cfg(feature = "std")]
     use proptest::{prop_assert, prop_assert_eq, prop_assert_ne};
     #[cfg(feature = "std")]

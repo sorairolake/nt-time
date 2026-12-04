@@ -10,8 +10,6 @@ use core::time::Duration;
 #[cfg(feature = "std")]
 use std::time::SystemTime;
 
-#[cfg(feature = "jiff")]
-use jiff::ToSpan;
 use nt_time::{
     FileTime,
     time::{SignedDuration, macros::utc_datetime},

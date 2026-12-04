@@ -371,8 +371,6 @@ mod tests {
 
     #[cfg(feature = "dos-date-time")]
     use dos_date_time::{Date, Time};
-    #[cfg(feature = "jiff")]
-    use jiff::ToSpan;
     #[cfg(feature = "std")]
     use proptest::prop_assert_eq;
     #[cfg(feature = "std")]
