@@ -68,7 +68,7 @@
 //! assert_eq!(dt.to_string(), "1980-01-01 00:00:00");
 //!
 //! // Convert to a `FileTime`.
-//! let ft = FileTime::from(dt);
+//! let ft = dt.into();
 //! assert_eq!(ft, FileTime::new(119_600_064_000_000_000));
 //!
 //! // Back to MS-DOS date and time.
