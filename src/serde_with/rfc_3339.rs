@@ -129,7 +129,7 @@ mod tests {
                 },
                 Token::Str("time"),
             ],
-            "timestamp was not in range",
+            "nanoseconds was not in range",
         );
     }
 
