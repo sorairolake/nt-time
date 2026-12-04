@@ -11,6 +11,17 @@ use core::time::Duration;
 use super::{FILE_TIMES_PER_SEC, FileTime};
 use crate::error::{FileTimeRangeError, FileTimeRangeErrorKind};
 
+// TODO: use `u64::strict_cast_signed()` when stable.
+//
+// - <https://github.com/rust-lang/rust/issues/154650>
+const UNIX_EPOCH_AS_FILE_TIME_SECS: i64 =
+    FileTime::UNIX_EPOCH.to_duration().as_secs().cast_signed();
+// TODO: use `u64::strict_cast_signed()` when stable.
+//
+// - <https://github.com/rust-lang/rust/issues/154650>
+const UNIX_EPOCH_AS_FILE_TIME_NANOS: i128 =
+    FileTime::UNIX_EPOCH.to_duration().as_nanos().cast_signed();
+
 impl FileTime {
     /// Creates a `FileTime` with the given [Unix time] in seconds and
     /// additional nanoseconds.
@@ -58,9 +69,10 @@ impl FileTime {
     ///
     /// [Unix time]: https://en.wikipedia.org/wiki/Unix_time
     pub fn from_unix_time(secs: i64, nanos: u32) -> Result<Self, FileTimeRangeError> {
-        Self::from_unix_time_secs(secs)?
+        let ft = Self::from_unix_time_secs(secs)?
             .checked_add(Duration::from_nanos(nanos.into()))
-            .ok_or_else(|| FileTimeRangeErrorKind::Overflow.into())
+            .ok_or(FileTimeRangeErrorKind::Overflow)?;
+        Ok(ft)
     }
 
     /// Creates a `FileTime` with the given [Unix time] in seconds.
@@ -98,13 +110,14 @@ impl FileTime {
     ///
     /// [Unix time]: https://en.wikipedia.org/wiki/Unix_time
     pub fn from_unix_time_secs(secs: i64) -> Result<Self, FileTimeRangeError> {
-        if secs <= 1_833_029_933_770 {
-            let duration = u64::try_from(secs + 11_644_473_600)
-                .map_err(|_| FileTimeRangeErrorKind::Negative)?;
-            Ok(Self::new(duration * FILE_TIMES_PER_SEC))
-        } else {
-            Err(FileTimeRangeErrorKind::Overflow.into())
-        }
+        let duration = secs
+            .checked_add(UNIX_EPOCH_AS_FILE_TIME_SECS)
+            .ok_or(FileTimeRangeErrorKind::Overflow)?;
+        let ft = u64::try_from(duration)
+            .map_err(|_| FileTimeRangeErrorKind::Negative)?
+            .checked_mul(FILE_TIMES_PER_SEC)
+            .ok_or(FileTimeRangeErrorKind::Overflow)?;
+        Ok(Self::new(ft))
     }
 
     /// Creates a `FileTime` with the given [Unix time] in milliseconds.
@@ -142,6 +155,9 @@ impl FileTime {
     ///
     /// [Unix time]: https://en.wikipedia.org/wiki/Unix_time
     pub fn from_unix_time_millis(millis: i64) -> Result<Self, FileTimeRangeError> {
+        // TODO: use `i64::widen()` when stable.
+        //
+        // - <https://github.com/rust-lang/rust/issues/154330>
         let nanos = i128::from(millis) * 1_000_000;
         Self::from_unix_time_nanos(nanos)
     }
@@ -181,6 +197,9 @@ impl FileTime {
     ///
     /// [Unix time]: https://en.wikipedia.org/wiki/Unix_time
     pub fn from_unix_time_micros(micros: i64) -> Result<Self, FileTimeRangeError> {
+        // TODO: use `i64::widen()` when stable.
+        //
+        // - <https://github.com/rust-lang/rust/issues/154330>
         let nanos = i128::from(micros) * 1000;
         Self::from_unix_time_nanos(nanos)
     }
@@ -213,23 +232,25 @@ impl FileTime {
     /// // Before `1601-01-01 00:00:00 UTC`.
     /// assert!(FileTime::from_unix_time_nanos(-11_644_473_600_000_000_001).is_err());
     /// // After `+60056-05-28 05:36:10.955161500 UTC`.
-    /// assert!(FileTime::from_unix_time_nanos(1_833_029_933_770_955_161_501).is_err());
+    /// assert!(FileTime::from_unix_time_nanos(1_833_029_933_770_955_161_600).is_err());
     /// ```
     ///
     /// [Unix time]: https://en.wikipedia.org/wiki/Unix_time
     pub fn from_unix_time_nanos(nanos: i128) -> Result<Self, FileTimeRangeError> {
-        if nanos <= 1_833_029_933_770_955_161_500 {
-            let ft = (nanos + 11_644_473_600_000_000_000)
-                .div_euclid(100)
-                .try_into()
-                .map_err(|_| FileTimeRangeErrorKind::Negative)?;
-            Ok(Self::new(ft))
-        } else {
-            Err(FileTimeRangeErrorKind::Overflow.into())
-        }
+        let duration = nanos
+            .checked_add(UNIX_EPOCH_AS_FILE_TIME_NANOS)
+            .ok_or(FileTimeRangeErrorKind::Overflow)?;
+        let ft = u64::try_from(duration.div_euclid(100)).map_err(|_| {
+            if duration.is_negative() {
+                FileTimeRangeErrorKind::Negative
+            } else {
+                FileTimeRangeErrorKind::Overflow
+            }
+        })?;
+        Ok(Self::new(ft))
     }
 
-    #[expect(clippy::missing_panics_doc)]
+    #[expect(clippy::cast_possible_truncation)]
     /// Returns [Unix time] in seconds and additional nanoseconds representing
     /// the same date and time as this `FileTime`.
     ///
@@ -252,15 +273,17 @@ impl FileTime {
     ///
     /// [Unix time]: https://en.wikipedia.org/wiki/Unix_time
     #[must_use]
-    pub fn to_unix_time(self) -> (i64, u32) {
+    pub const fn to_unix_time(self) -> (i64, u32) {
         let (secs, subsec_nanos) = (
             self.to_unix_time_secs(),
-            u32::try_from((self.to_raw() % FILE_TIMES_PER_SEC) * 100).unwrap(),
+            // TODO: use `u64::truncate()` when stable.
+            //
+            // - <https://github.com/rust-lang/rust/issues/154330>
+            ((self.to_raw() % FILE_TIMES_PER_SEC) * 100) as u32,
         );
         (secs, subsec_nanos)
     }
 
-    #[expect(clippy::missing_panics_doc)]
     /// Returns [Unix time] in seconds representing the same date and time as
     /// this `FileTime`.
     ///
@@ -277,11 +300,14 @@ impl FileTime {
     ///
     /// [Unix time]: https://en.wikipedia.org/wiki/Unix_time
     #[must_use]
-    pub fn to_unix_time_secs(self) -> i64 {
-        i64::try_from(self.to_raw() / FILE_TIMES_PER_SEC).unwrap() - 11_644_473_600
+    pub const fn to_unix_time_secs(self) -> i64 {
+        // TODO: use `u64::strict_cast_signed()` when stable.
+        //
+        // - <https://github.com/rust-lang/rust/issues/154650>
+        (self.to_raw() / FILE_TIMES_PER_SEC).cast_signed() - UNIX_EPOCH_AS_FILE_TIME_SECS
     }
 
-    #[expect(clippy::missing_panics_doc)]
+    #[expect(clippy::cast_possible_truncation)]
     /// Returns [Unix time] in milliseconds which represents the same date and
     /// time as this `FileTime`.
     ///
@@ -304,14 +330,14 @@ impl FileTime {
     ///
     /// [Unix time]: https://en.wikipedia.org/wiki/Unix_time
     #[must_use]
-    pub fn to_unix_time_millis(self) -> i64 {
-        self.to_unix_time_nanos()
-            .div_euclid(1_000_000)
-            .try_into()
-            .unwrap()
+    pub const fn to_unix_time_millis(self) -> i64 {
+        // TODO: use `i128::truncate()` when stable.
+        //
+        // - <https://github.com/rust-lang/rust/issues/154330>
+        self.to_unix_time_nanos().div_euclid(1_000_000) as i64
     }
 
-    #[expect(clippy::missing_panics_doc)]
+    #[expect(clippy::cast_possible_truncation)]
     /// Returns [Unix time] in microseconds representing the same date and time
     /// as this `FileTime`.
     ///
@@ -337,11 +363,11 @@ impl FileTime {
     ///
     /// [Unix time]: https://en.wikipedia.org/wiki/Unix_time
     #[must_use]
-    pub fn to_unix_time_micros(self) -> i64 {
-        self.to_unix_time_nanos()
-            .div_euclid(1000)
-            .try_into()
-            .unwrap()
+    pub const fn to_unix_time_micros(self) -> i64 {
+        // TODO: use `i128::truncate()` when stable.
+        //
+        // - <https://github.com/rust-lang/rust/issues/154330>
+        self.to_unix_time_nanos().div_euclid(1000) as i64
     }
 
     /// Returns [Unix time] in nanoseconds representing the same date and time
@@ -369,8 +395,13 @@ impl FileTime {
     ///
     /// [Unix time]: https://en.wikipedia.org/wiki/Unix_time
     #[must_use]
-    pub fn to_unix_time_nanos(self) -> i128 {
-        (i128::from(self.to_raw()) * 100) - 11_644_473_600_000_000_000
+    pub const fn to_unix_time_nanos(self) -> i128 {
+        // TODO: use `u64::widen()` and `u128::strict_cast_signed()` when
+        // stable.
+        //
+        // - <https://github.com/rust-lang/rust/issues/154330>
+        // - <https://github.com/rust-lang/rust/issues/154650>
+        (self.to_raw() as i128 * 100) - UNIX_EPOCH_AS_FILE_TIME_NANOS
     }
 }
 
@@ -951,12 +982,20 @@ mod tests {
             FileTime::from_unix_time_nanos(1_833_029_933_770_955_161_500).unwrap(),
             FileTime::MAX
         );
+        assert_eq!(
+            FileTime::from_unix_time_nanos(1_833_029_933_770_955_161_501).unwrap(),
+            FileTime::MAX
+        );
+        assert_eq!(
+            FileTime::from_unix_time_nanos(1_833_029_933_770_955_161_599).unwrap(),
+            FileTime::MAX
+        );
     }
 
     #[cfg(feature = "std")]
     #[proptest]
     fn from_unix_time_nanos_roundtrip(
-        #[strategy(-11_644_473_600_000_000_000..=1_833_029_933_770_955_161_500_i128)] ts: i128,
+        #[strategy(-11_644_473_600_000_000_000..=1_833_029_933_770_955_161_599_i128)] ts: i128,
     ) {
         prop_assert!(FileTime::from_unix_time_nanos(ts).is_ok());
     }
@@ -964,7 +1003,7 @@ mod tests {
     #[test]
     fn from_unix_time_nanos_with_too_big_date_time() {
         assert_eq!(
-            FileTime::from_unix_time_nanos(1_833_029_933_770_955_161_501).unwrap_err(),
+            FileTime::from_unix_time_nanos(1_833_029_933_770_955_161_600).unwrap_err(),
             FileTimeRangeErrorKind::Overflow.into()
         );
         assert_eq!(
@@ -976,7 +1015,7 @@ mod tests {
     #[cfg(feature = "std")]
     #[proptest]
     fn from_unix_time_nanos_with_too_big_date_time_roundtrip(
-        #[strategy(1_833_029_933_770_955_161_501_i128..)] ts: i128,
+        #[strategy(1_833_029_933_770_955_161_600_i128..)] ts: i128,
     ) {
         prop_assert_eq!(
             FileTime::from_unix_time_nanos(ts).unwrap_err(),
@@ -1031,6 +1070,11 @@ mod tests {
         let ts = ft.to_unix_time();
         prop_assert!((-11_644_473_600..=1_833_029_933_770).contains(&ts.0));
         prop_assert!(ts.1 < NANOS_PER_SEC);
+    }
+
+    #[test]
+    const fn to_unix_time_is_const_fn() {
+        const _: (i64, u32) = FileTime::UNIX_EPOCH.to_unix_time();
     }
 
     #[test]
@@ -1091,6 +1135,11 @@ mod tests {
     fn to_unix_time_secs_roundtrip(ft: FileTime) {
         let ts = ft.to_unix_time_secs();
         prop_assert!((-11_644_473_600..=1_833_029_933_770).contains(&ts));
+    }
+
+    #[test]
+    const fn to_unix_time_secs_is_const_fn() {
+        const _: i64 = FileTime::UNIX_EPOCH.to_unix_time_secs();
     }
 
     #[test]
@@ -1157,6 +1206,11 @@ mod tests {
     fn to_unix_time_millis_roundtrip(ft: FileTime) {
         let ts = ft.to_unix_time_millis();
         prop_assert!((-11_644_473_600_000..=1_833_029_933_770_955).contains(&ts));
+    }
+
+    #[test]
+    const fn to_unix_time_millis_is_const_fn() {
+        const _: i64 = FileTime::UNIX_EPOCH.to_unix_time_millis();
     }
 
     #[test]
@@ -1232,6 +1286,11 @@ mod tests {
     }
 
     #[test]
+    const fn to_unix_time_micros_is_const_fn() {
+        const _: i64 = FileTime::UNIX_EPOCH.to_unix_time_micros();
+    }
+
+    #[test]
     fn to_unix_time_nanos() {
         assert_eq!(
             FileTime::NT_TIME_EPOCH.to_unix_time_nanos(),
@@ -1277,5 +1336,10 @@ mod tests {
     fn to_unix_time_nanos_roundtrip(ft: FileTime) {
         let ts = ft.to_unix_time_nanos();
         prop_assert!((-11_644_473_600_000_000_000..=1_833_029_933_770_955_161_500).contains(&ts));
+    }
+
+    #[test]
+    const fn to_unix_time_nanos_is_const_fn() {
+        const _: i128 = FileTime::UNIX_EPOCH.to_unix_time_nanos();
     }
 }

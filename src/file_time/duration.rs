@@ -46,6 +46,9 @@ impl FileTime {
     /// assert!(FileTime::from_duration(Duration::new(1_844_674_407_370, 955_161_600)).is_err());
     /// ```
     pub fn from_duration(duration: Duration) -> Result<Self, FileTimeRangeError> {
+        // TODO: use `u128::checked_truncate()` when stable.
+        //
+        // - <https://github.com/rust-lang/rust/issues/154330>
         let ft = u64::try_from(duration.as_nanos() / 100)
             .map_err(|_| FileTimeRangeErrorKind::Overflow)?;
         Ok(Self::new(ft))
@@ -81,6 +84,9 @@ impl FileTime {
     /// assert!(FileTime::from_unix_duration(Duration::new(1_833_029_933_770, 955_161_600)).is_err());
     /// ```
     pub fn from_unix_duration(duration: Duration) -> Result<Self, FileTimeRangeError> {
+        // TODO: use `u128::checked_cast_signed()` when stable.
+        //
+        // - <https://github.com/rust-lang/rust/issues/154650>
         let ts =
             i128::try_from(duration.as_nanos()).map_err(|_| FileTimeRangeErrorKind::Overflow)?;
         Self::from_unix_time_nanos(ts)
@@ -111,8 +117,11 @@ impl FileTime {
     /// );
     /// ```
     #[must_use]
-    pub fn to_duration(self) -> Duration {
-        Duration::from_nanos_u128(u128::from(self.to_raw()) * 100)
+    pub const fn to_duration(self) -> Duration {
+        // TODO: use `u64::widen()` when stable.
+        //
+        // - <https://github.com/rust-lang/rust/issues/154330>
+        Duration::from_nanos_u128(self.to_raw() as u128 * 100)
     }
 
     /// Returns this `FileTime` as a [`Duration`] since
@@ -146,6 +155,9 @@ impl FileTime {
     #[must_use]
     pub fn to_unix_duration(self) -> Option<Duration> {
         let ts = self.to_unix_time_nanos();
+        // TODO: use `i128::checked_cast_unsigned()` when stable.
+        //
+        // - <https://github.com/rust-lang/rust/issues/154650>
         u128::try_from(ts).map(Duration::from_nanos_u128).ok()
     }
 }
@@ -331,6 +343,11 @@ mod tests {
             FileTime::MAX.to_duration(),
             Duration::new(1_844_674_407_370, 955_161_500)
         );
+    }
+
+    #[test]
+    const fn to_duration_is_const_fn() {
+        const _: Duration = FileTime::NT_TIME_EPOCH.to_duration();
     }
 
     #[test]
