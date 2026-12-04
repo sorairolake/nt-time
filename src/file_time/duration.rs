@@ -87,8 +87,10 @@ impl FileTime {
         // TODO: use `u128::checked_cast_signed()` when stable.
         //
         // - <https://github.com/rust-lang/rust/issues/154650>
-        let ts =
-            i128::try_from(duration.as_nanos()).map_err(|_| FileTimeRangeErrorKind::Overflow)?;
+        let ts = duration
+            .as_nanos()
+            .try_into()
+            .map_err(|_| FileTimeRangeErrorKind::Overflow)?;
         Self::from_unix_time_nanos(ts)
     }
 
