@@ -113,8 +113,7 @@ impl FileTime {
         let duration = secs
             .checked_add(UNIX_EPOCH_AS_FILE_TIME_SECS)
             .ok_or(FileTimeRangeErrorKind::Overflow)?;
-        let ft = duration
-            .try_into()
+        let ft = u64::try_from(duration)
             .map_err(|_| FileTimeRangeErrorKind::Negative)?
             .checked_mul(FILE_TIMES_PER_SEC)
             .ok_or(FileTimeRangeErrorKind::Overflow)?;
