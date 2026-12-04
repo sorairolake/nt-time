@@ -12,7 +12,7 @@ use std::time::SystemTime;
 
 use nt_time::{
     FileTime,
-    time::{SignedDuration, macros::utc_datetime},
+    time::{macros::utc_datetime},
 };
 use test::Bencher;
 
@@ -43,12 +43,12 @@ fn add_std_duration(b: &mut Bencher) {
 
 #[bench]
 fn add_positive_time_signed_duration(b: &mut Bencher) {
-    b.iter(|| FileTime::NT_TIME_EPOCH + SignedDuration::nanoseconds(100));
+    b.iter(|| FileTime::NT_TIME_EPOCH + time::SignedDuration::nanoseconds(100));
 }
 
 #[bench]
 fn add_negative_time_signed_duration(b: &mut Bencher) {
-    b.iter(|| FileTime::MAX + -SignedDuration::nanoseconds(100));
+    b.iter(|| FileTime::MAX + time::SignedDuration::nanoseconds(-100));
 }
 
 #[cfg(feature = "jiff")]
@@ -75,12 +75,12 @@ fn sub_std_duration(b: &mut Bencher) {
 
 #[bench]
 fn sub_positive_time_signed_duration(b: &mut Bencher) {
-    b.iter(|| FileTime::MAX - SignedDuration::nanoseconds(100));
+    b.iter(|| FileTime::MAX - time::SignedDuration::nanoseconds(100));
 }
 
 #[bench]
 fn sub_negative_time_signed_duration(b: &mut Bencher) {
-    b.iter(|| FileTime::NT_TIME_EPOCH - -SignedDuration::nanoseconds(100));
+    b.iter(|| FileTime::NT_TIME_EPOCH - time::SignedDuration::nanoseconds(-100));
 }
 
 #[cfg(feature = "jiff")]
