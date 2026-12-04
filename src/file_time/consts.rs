@@ -63,7 +63,9 @@ impl FileTime {
     ///
     /// assert_eq!(
     ///     FileTime::SIGNED_MAX,
-    ///     utc_datetime!(+30828-09-14 02:48:05.477_580_700).try_into().unwrap()
+    ///     utc_datetime!(+30828-09-14 02:48:05.477_580_700)
+    ///         .try_into()
+    ///         .unwrap()
     /// );
     /// # }
     /// ```
@@ -87,7 +89,9 @@ impl FileTime {
     ///
     /// assert_eq!(
     ///     FileTime::MAX,
-    ///     utc_datetime!(+60056-05-28 05:36:10.955_161_500).try_into().unwrap()
+    ///     utc_datetime!(+60056-05-28 05:36:10.955_161_500)
+    ///         .try_into()
+    ///         .unwrap()
     /// );
     /// # }
     /// ```
