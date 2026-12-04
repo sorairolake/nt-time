@@ -160,7 +160,7 @@ impl FileTime {
         // TODO: use `i128::checked_cast_unsigned()` when stable.
         //
         // - <https://github.com/rust-lang/rust/issues/154650>
-        u128::try_from(ts).map(Duration::from_nanos_u128).ok()
+        ts.try_into().map(Duration::from_nanos_u128).ok()
     }
 }
 
