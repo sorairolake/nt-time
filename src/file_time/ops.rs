@@ -598,11 +598,11 @@ mod tests {
             FileTime::MAX
         );
         assert_eq!(
-            FileTime::MAX + -time::SignedDuration::nanoseconds(99),
+            FileTime::MAX + time::SignedDuration::nanoseconds(-99),
             FileTime::MAX
         );
         assert_eq!(
-            FileTime::MAX + -time::SignedDuration::nanoseconds(100),
+            FileTime::MAX + time::SignedDuration::nanoseconds(-100),
             FileTime::new(u64::MAX - 1)
         );
 
@@ -615,7 +615,7 @@ mod tests {
             FileTime::NT_TIME_EPOCH
         );
         assert_eq!(
-            FileTime::NT_TIME_EPOCH + -time::SignedDuration::nanoseconds(99),
+            FileTime::NT_TIME_EPOCH + time::SignedDuration::nanoseconds(-99),
             FileTime::NT_TIME_EPOCH
         );
     }
@@ -623,7 +623,7 @@ mod tests {
     #[test]
     #[should_panic]
     fn add_negative_time_signed_duration_with_overflow() {
-        let _ = FileTime::NT_TIME_EPOCH + -time::SignedDuration::nanoseconds(100);
+        let _ = FileTime::NT_TIME_EPOCH + time::SignedDuration::nanoseconds(-100);
     }
 
     #[cfg(feature = "jiff")]
@@ -662,10 +662,10 @@ mod tests {
     #[test]
     fn add_negative_jiff_signed_duration() {
         assert_eq!(FileTime::MAX + -jiff::SignedDuration::ZERO, FileTime::MAX);
-        assert_eq!(FileTime::MAX + -jiff::SignedDuration::from_nanos(1), FileTime::MAX);
-        assert_eq!(FileTime::MAX + -jiff::SignedDuration::from_nanos(99), FileTime::MAX);
+        assert_eq!(FileTime::MAX + jiff::SignedDuration::from_nanos(-1), FileTime::MAX);
+        assert_eq!(FileTime::MAX + jiff::SignedDuration::from_nanos(-99), FileTime::MAX);
         assert_eq!(
-            FileTime::MAX + -jiff::SignedDuration::from_nanos(100),
+            FileTime::MAX + jiff::SignedDuration::from_nanos(-100),
             FileTime::new(u64::MAX - 1)
         );
 
@@ -674,11 +674,11 @@ mod tests {
             FileTime::NT_TIME_EPOCH
         );
         assert_eq!(
-            FileTime::NT_TIME_EPOCH + -jiff::SignedDuration::from_nanos(1),
+            FileTime::NT_TIME_EPOCH + jiff::SignedDuration::from_nanos(-1),
             FileTime::NT_TIME_EPOCH
         );
         assert_eq!(
-            FileTime::NT_TIME_EPOCH + -jiff::SignedDuration::from_nanos(99),
+            FileTime::NT_TIME_EPOCH + jiff::SignedDuration::from_nanos(-99),
             FileTime::NT_TIME_EPOCH
         );
     }
@@ -687,7 +687,7 @@ mod tests {
     #[test]
     #[should_panic]
     fn add_negative_jiff_signed_duration_with_overflow() {
-        let _ = FileTime::NT_TIME_EPOCH + -jiff::SignedDuration::from_nanos(100);
+        let _ = FileTime::NT_TIME_EPOCH + jiff::SignedDuration::from_nanos(-100);
     }
 
     #[test]
@@ -798,12 +798,12 @@ mod tests {
         }
         {
             let mut ft = FileTime::MAX;
-            ft += -time::SignedDuration::nanoseconds(99);
+            ft += time::SignedDuration::nanoseconds(-99);
             assert_eq!(ft, FileTime::MAX);
         }
         {
             let mut ft = FileTime::MAX;
-            ft += -time::SignedDuration::nanoseconds(100);
+            ft += time::SignedDuration::nanoseconds(-100);
             assert_eq!(ft, FileTime::new(u64::MAX - 1));
         }
 
@@ -819,7 +819,7 @@ mod tests {
         }
         {
             let mut ft = FileTime::NT_TIME_EPOCH;
-            ft += -time::SignedDuration::nanoseconds(99);
+            ft += time::SignedDuration::nanoseconds(-99);
             assert_eq!(ft, FileTime::NT_TIME_EPOCH);
         }
     }
@@ -828,7 +828,7 @@ mod tests {
     #[should_panic]
     fn add_assign_negative_time_signed_duration_with_overflow() {
         let mut ft = FileTime::NT_TIME_EPOCH;
-        ft += -time::SignedDuration::nanoseconds(100);
+        ft += time::SignedDuration::nanoseconds(-100);
     }
 
     #[cfg(feature = "jiff")]
@@ -890,17 +890,17 @@ mod tests {
         }
         {
             let mut ft = FileTime::MAX;
-            ft += -jiff::SignedDuration::from_nanos(1);
+            ft += jiff::SignedDuration::from_nanos(-1);
             assert_eq!(ft, FileTime::MAX);
         }
         {
             let mut ft = FileTime::MAX;
-            ft += -jiff::SignedDuration::from_nanos(99);
+            ft += jiff::SignedDuration::from_nanos(-99);
             assert_eq!(ft, FileTime::MAX);
         }
         {
             let mut ft = FileTime::MAX;
-            ft += -jiff::SignedDuration::from_nanos(100);
+            ft += jiff::SignedDuration::from_nanos(-100);
             assert_eq!(ft, FileTime::new(u64::MAX - 1));
         }
 
@@ -911,12 +911,12 @@ mod tests {
         }
         {
             let mut ft = FileTime::NT_TIME_EPOCH;
-            ft += -jiff::SignedDuration::from_nanos(1);
+            ft += jiff::SignedDuration::from_nanos(-1);
             assert_eq!(ft, FileTime::NT_TIME_EPOCH);
         }
         {
             let mut ft = FileTime::NT_TIME_EPOCH;
-            ft += -jiff::SignedDuration::from_nanos(99);
+            ft += jiff::SignedDuration::from_nanos(-99);
             assert_eq!(ft, FileTime::NT_TIME_EPOCH);
         }
     }
@@ -926,7 +926,7 @@ mod tests {
     #[should_panic]
     fn add_assign_negative_jiff_signed_duration_with_overflow() {
         let mut ft = FileTime::NT_TIME_EPOCH;
-        ft += -jiff::SignedDuration::from_nanos(100);
+        ft += jiff::SignedDuration::from_nanos(-100);
     }
 
     #[test]
@@ -1025,11 +1025,11 @@ mod tests {
             FileTime::NT_TIME_EPOCH
         );
         assert_eq!(
-            FileTime::NT_TIME_EPOCH - -time::SignedDuration::nanoseconds(99),
+            FileTime::NT_TIME_EPOCH - time::SignedDuration::nanoseconds(-99),
             FileTime::NT_TIME_EPOCH
         );
         assert_eq!(
-            FileTime::NT_TIME_EPOCH - -time::SignedDuration::nanoseconds(100),
+            FileTime::NT_TIME_EPOCH - time::SignedDuration::nanoseconds(-100),
             FileTime::new(1)
         );
 
@@ -1039,7 +1039,7 @@ mod tests {
             FileTime::MAX
         );
         assert_eq!(
-            FileTime::MAX - -time::SignedDuration::nanoseconds(99),
+            FileTime::MAX - time::SignedDuration::nanoseconds(-99),
             FileTime::MAX
         );
     }
@@ -1047,7 +1047,7 @@ mod tests {
     #[test]
     #[should_panic]
     fn sub_negative_time_signed_duration_with_overflow() {
-        let _ = FileTime::MAX - -time::SignedDuration::nanoseconds(100);
+        let _ = FileTime::MAX - time::SignedDuration::nanoseconds(-100);
     }
 
     #[cfg(feature = "jiff")]
@@ -1090,28 +1090,28 @@ mod tests {
             FileTime::NT_TIME_EPOCH
         );
         assert_eq!(
-            FileTime::NT_TIME_EPOCH - -jiff::SignedDuration::from_nanos(1),
+            FileTime::NT_TIME_EPOCH - jiff::SignedDuration::from_nanos(-1),
             FileTime::NT_TIME_EPOCH
         );
         assert_eq!(
-            FileTime::NT_TIME_EPOCH - -jiff::SignedDuration::from_nanos(99),
+            FileTime::NT_TIME_EPOCH - jiff::SignedDuration::from_nanos(-99),
             FileTime::NT_TIME_EPOCH
         );
         assert_eq!(
-            FileTime::NT_TIME_EPOCH - -jiff::SignedDuration::from_nanos(100),
+            FileTime::NT_TIME_EPOCH - jiff::SignedDuration::from_nanos(-100),
             FileTime::new(1)
         );
 
         assert_eq!(FileTime::MAX - -jiff::SignedDuration::ZERO, FileTime::MAX);
-        assert_eq!(FileTime::MAX - -jiff::SignedDuration::from_nanos(1), FileTime::MAX);
-        assert_eq!(FileTime::MAX - -jiff::SignedDuration::from_nanos(99), FileTime::MAX);
+        assert_eq!(FileTime::MAX - jiff::SignedDuration::from_nanos(-1), FileTime::MAX);
+        assert_eq!(FileTime::MAX - jiff::SignedDuration::from_nanos(-99), FileTime::MAX);
     }
 
     #[cfg(feature = "jiff")]
     #[test]
     #[should_panic]
     fn sub_negative_jiff_signed_duration_with_overflow() {
-        let _ = FileTime::MAX - -jiff::SignedDuration::from_nanos(100);
+        let _ = FileTime::MAX - jiff::SignedDuration::from_nanos(-100);
     }
 
     #[cfg(feature = "std")]
@@ -1384,12 +1384,12 @@ mod tests {
         }
         {
             let mut ft = FileTime::NT_TIME_EPOCH;
-            ft -= -time::SignedDuration::nanoseconds(99);
+            ft -= time::SignedDuration::nanoseconds(-99);
             assert_eq!(ft, FileTime::NT_TIME_EPOCH);
         }
         {
             let mut ft = FileTime::NT_TIME_EPOCH;
-            ft -= -time::SignedDuration::nanoseconds(100);
+            ft -= time::SignedDuration::nanoseconds(-100);
             assert_eq!(ft, FileTime::new(1));
         }
 
@@ -1405,7 +1405,7 @@ mod tests {
         }
         {
             let mut ft = FileTime::MAX;
-            ft -= -time::SignedDuration::nanoseconds(99);
+            ft -= time::SignedDuration::nanoseconds(-99);
             assert_eq!(ft, FileTime::MAX);
         }
     }
@@ -1414,7 +1414,7 @@ mod tests {
     #[should_panic]
     fn sub_assign_negative_time_signed_duration_with_overflow() {
         let mut ft = FileTime::MAX;
-        ft -= -time::SignedDuration::nanoseconds(100);
+        ft -= time::SignedDuration::nanoseconds(-100);
     }
 
     #[cfg(feature = "jiff")]
@@ -1476,17 +1476,17 @@ mod tests {
         }
         {
             let mut ft = FileTime::NT_TIME_EPOCH;
-            ft -= -jiff::SignedDuration::from_nanos(1);
+            ft -= jiff::SignedDuration::from_nanos(-1);
             assert_eq!(ft, FileTime::NT_TIME_EPOCH);
         }
         {
             let mut ft = FileTime::NT_TIME_EPOCH;
-            ft -= -jiff::SignedDuration::from_nanos(99);
+            ft -= jiff::SignedDuration::from_nanos(-99);
             assert_eq!(ft, FileTime::NT_TIME_EPOCH);
         }
         {
             let mut ft = FileTime::NT_TIME_EPOCH;
-            ft -= -jiff::SignedDuration::from_nanos(100);
+            ft -= jiff::SignedDuration::from_nanos(-100);
             assert_eq!(ft, FileTime::new(1));
         }
 
@@ -1497,12 +1497,12 @@ mod tests {
         }
         {
             let mut ft = FileTime::MAX;
-            ft -= -jiff::SignedDuration::from_nanos(1);
+            ft -= jiff::SignedDuration::from_nanos(-1);
             assert_eq!(ft, FileTime::MAX);
         }
         {
             let mut ft = FileTime::MAX;
-            ft -= -jiff::SignedDuration::from_nanos(99);
+            ft -= jiff::SignedDuration::from_nanos(-99);
             assert_eq!(ft, FileTime::MAX);
         }
     }
@@ -1512,6 +1512,6 @@ mod tests {
     #[should_panic]
     fn sub_assign_negative_jiff_signed_duration_with_overflow() {
         let mut ft = FileTime::MAX;
-        ft -= -jiff::SignedDuration::from_nanos(100);
+        ft -= jiff::SignedDuration::from_nanos(-100);
     }
 }
