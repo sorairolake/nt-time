@@ -291,7 +291,7 @@ mod tests {
         let json = if let Some(ts) = timestamp {
             format!(r#"{{"time":{ts}}}"#)
         } else {
-            String::from(r#"{"time":null}"#)
+            r#"{"time":null}"#.into()
         };
         let ft = serde_json::from_str::<Test>(&json).unwrap();
         prop_assert_eq!(

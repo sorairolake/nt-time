@@ -375,7 +375,7 @@ mod tests {
         let json = if let Some(r) = raw {
             format!(r#"{{"time":{r}}}"#)
         } else {
-            String::from(r#"{"time":null}"#)
+            r#"{"time":null}"#.into()
         };
         let ft = serde_json::from_str::<TestOption>(&json).unwrap();
         prop_assert_eq!(ft.time, raw.map(FileTime::new));
