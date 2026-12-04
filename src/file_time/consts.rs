@@ -134,10 +134,7 @@ mod tests {
                 .try_into()
                 .unwrap()
         );
-        assert_eq!(
-            FileTime::SIGNED_MAX.to_raw(),
-            i64::MAX.cast_unsigned()
-        );
+        assert_eq!(FileTime::SIGNED_MAX.to_raw(), i64::MAX.cast_unsigned());
     }
 
     #[test]
