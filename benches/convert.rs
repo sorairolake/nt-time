@@ -27,7 +27,7 @@ fn try_from_system_time_to_file_time(b: &mut Bencher) {
 
 #[bench]
 fn try_from_time_timestamp_to_file_time(b: &mut Bencher) {
-    b.iter(|| FileTime::try_from(UtcDateTime::UNIX_EPOCH).unwrap());
+    b.iter(|| FileTime::try_from(time::Timestamp::UNIX_EPOCH).unwrap());
 }
 
 #[cfg(feature = "jiff")]
@@ -55,7 +55,7 @@ fn from_file_time_to_system_time(b: &mut Bencher) {
 
 #[bench]
 fn try_from_file_time_to_time_timestamp(b: &mut Bencher) {
-    b.iter(|| UtcDateTime::try_from(FileTime::UNIX_EPOCH).unwrap());
+    b.iter(|| time::Timestamp::try_from(FileTime::UNIX_EPOCH).unwrap());
 }
 
 #[cfg(feature = "jiff")]

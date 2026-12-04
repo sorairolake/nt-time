@@ -11,7 +11,7 @@ use core::{
 #[cfg(feature = "std")]
 use std::time::SystemTime;
 
-use time::UtcDateTime;
+use time::time::Timestamp;
 
 use super::FileTime;
 
@@ -270,15 +270,15 @@ impl Sub<FileTime> for SystemTime {
     }
 }
 
-impl Sub<UtcDateTime> for FileTime {
+impl Sub<time::Timestamp> for FileTime {
     type Output = time::SignedDuration;
 
-    fn sub(self, rhs: UtcDateTime) -> Self::Output {
-        UtcDateTime::try_from(self).unwrap() - rhs
+    fn sub(self, rhs: time::Timestamp) -> Self::Output {
+        time::Timestamp::try_from(self).unwrap() - rhs
     }
 }
 
-impl Sub<FileTime> for UtcDateTime {
+impl Sub<FileTime> for time::Timestamp {
     type Output = time::SignedDuration;
 
     fn sub(self, rhs: FileTime) -> Self::Output {

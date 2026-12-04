@@ -103,7 +103,7 @@ impl FileTime {
 
 #[cfg(test)]
 mod tests {
-    use time::{UtcDateTime, macros::timestamp};
+    use time::{Timestamp, macros::timestamp};
 
     use super::*;
 
@@ -120,7 +120,7 @@ mod tests {
     fn unix_epoch() {
         assert_eq!(
             FileTime::UNIX_EPOCH,
-            UtcDateTime::UNIX_EPOCH.try_into().unwrap()
+            Timestamp::UNIX_EPOCH.try_into().unwrap()
         );
         assert_eq!(FileTime::UNIX_EPOCH.to_raw(), 116_444_736_000_000_000);
     }

@@ -13,7 +13,7 @@ use dos_date_time::{
     error::{DateTimeRangeError, DateTimeRangeErrorKind},
     time::PlainDateTime,
 };
-use time::{UtcDateTime, error::ComponentRange};
+use time::{time::Timestamp, error::ComponentRange};
 
 use super::FileTime;
 use crate::error::FileTimeRangeError;
@@ -75,10 +75,10 @@ impl TryFrom<SystemTime> for FileTime {
     }
 }
 
-impl TryFrom<UtcDateTime> for FileTime {
+impl TryFrom<time::Timestamp> for FileTime {
     type Error = FileTimeRangeError;
 
-    /// Converts an [`UtcDateTime`] to a `FileTime`.
+    /// Converts an [`time::Timestamp`] to a `FileTime`.
     ///
     /// # Errors
     ///
@@ -89,7 +89,7 @@ impl TryFrom<UtcDateTime> for FileTime {
     /// ```
     /// use nt_time::{
     ///     FileTime,
-    ///     time::{UtcDateTime, macros::timestamp},
+    ///     time::{time::Timestamp, macros::timestamp},
     /// };
     ///
     /// assert_eq!(
@@ -97,7 +97,7 @@ impl TryFrom<UtcDateTime> for FileTime {
     ///     Ok(FileTime::NT_TIME_EPOCH)
     /// );
     /// assert_eq!(
-    ///     FileTime::try_from(UtcDateTime::UNIX_EPOCH),
+    ///     FileTime::try_from(time::Timestamp::UNIX_EPOCH),
     ///     Ok(FileTime::UNIX_EPOCH)
     /// );
     ///
@@ -106,7 +106,7 @@ impl TryFrom<UtcDateTime> for FileTime {
     /// ```
     ///
     /// With the `large-dates` feature enabled, returns [`Err`] if
-    /// [`UtcDateTime`] represents after `+60056-05-28 05:36:10.955161500 UTC`:
+    /// [`time::Timestamp`] represents after `+60056-05-28 05:36:10.955161500 UTC`:
     ///
     /// ```
     /// # #[cfg(feature = "large-dates")]
@@ -116,7 +116,7 @@ impl TryFrom<UtcDateTime> for FileTime {
     /// assert!(FileTime::try_from(timestamp!(+60056-05-28 05:36:10.955_161_600)).is_err());
     /// # }
     /// ```
-    fn try_from(dt: UtcDateTime) -> Result<Self, Self::Error> {
+    fn try_from(dt: time::Timestamp) -> Result<Self, Self::Error> {
         Self::from_unix_time_nanos(dt.unix_timestamp_nanos())
     }
 }
@@ -221,30 +221,30 @@ impl From<FileTime> for SystemTime {
     }
 }
 
-impl TryFrom<FileTime> for UtcDateTime {
+impl TryFrom<FileTime> for time::Timestamp {
     type Error = ComponentRange;
 
-    /// Converts a `FileTime` to an [`UtcDateTime`].
+    /// Converts a `FileTime` to an [`time::Timestamp`].
     ///
     /// # Errors
     ///
-    /// Returns [`Err`] if `ft` is out of range for [`UtcDateTime`].
+    /// Returns [`Err`] if `ft` is out of range for [`time::Timestamp`].
     ///
     /// # Examples
     ///
     /// ```
     /// use nt_time::{
     ///     FileTime,
-    ///     time::{UtcDateTime, macros::timestamp},
+    ///     time::{time::Timestamp, macros::timestamp},
     /// };
     ///
     /// assert_eq!(
-    ///     UtcDateTime::try_from(FileTime::NT_TIME_EPOCH),
+    ///     time::Timestamp::try_from(FileTime::NT_TIME_EPOCH),
     ///     Ok(timestamp!(1601-01-01 00:00:00))
     /// );
     /// assert_eq!(
-    ///     UtcDateTime::try_from(FileTime::UNIX_EPOCH),
-    ///     Ok(UtcDateTime::UNIX_EPOCH)
+    ///     time::Timestamp::try_from(FileTime::UNIX_EPOCH),
+    ///     Ok(time::Timestamp::UNIX_EPOCH)
     /// );
     /// ```
     ///
@@ -254,9 +254,9 @@ impl TryFrom<FileTime> for UtcDateTime {
     /// ```
     /// # #[cfg(not(feature = "large-dates"))]
     /// # {
-    /// use nt_time::{FileTime, time::UtcDateTime};
+    /// use nt_time::{FileTime, time::time::Timestamp};
     ///
-    /// assert!(UtcDateTime::try_from(FileTime::new(2_650_467_744_000_000_000)).is_err());
+    /// assert!(time::Timestamp::try_from(FileTime::new(2_650_467_744_000_000_000)).is_err());
     /// # }
     /// ```
     ///
@@ -267,19 +267,19 @@ impl TryFrom<FileTime> for UtcDateTime {
     /// # {
     /// use nt_time::{
     ///     FileTime,
-    ///     time::{UtcDateTime, macros::timestamp},
+    ///     time::{time::Timestamp, macros::timestamp},
     /// };
     ///
     /// assert_eq!(
-    ///     UtcDateTime::try_from(FileTime::new(2_650_467_744_000_000_000)),
+    ///     time::Timestamp::try_from(FileTime::new(2_650_467_744_000_000_000)),
     ///     Ok(timestamp!(+10000-01-01 00:00:00))
     /// );
     /// assert_eq!(
-    ///     UtcDateTime::try_from(FileTime::SIGNED_MAX),
+    ///     time::Timestamp::try_from(FileTime::SIGNED_MAX),
     ///     Ok(timestamp!(+30828-09-14 02:48:05.477_580_700))
     /// );
     /// assert_eq!(
-    ///     UtcDateTime::try_from(FileTime::MAX),
+    ///     time::Timestamp::try_from(FileTime::MAX),
     ///     Ok(timestamp!(+60056-05-28 05:36:10.955_161_500))
     /// );
     /// # }
@@ -359,7 +359,7 @@ impl TryFrom<FileTime> for DateTime {
     /// assert!(DateTime::try_from(FileTime::new(159_992_928_000_000_000)).is_err());
     /// ```
     fn try_from(ft: FileTime) -> Result<Self, Self::Error> {
-        let dt = UtcDateTime::try_from(ft).map_err(|_| DateTimeRangeErrorKind::Overflow)?;
+        let dt = time::Timestamp::try_from(ft).map_err(|_| DateTimeRangeErrorKind::Overflow)?;
         Self::from_date_time(dt.date(), dt.time())
     }
 }
@@ -492,7 +492,7 @@ mod tests {
             FileTime::NT_TIME_EPOCH
         );
         assert_eq!(
-            FileTime::try_from(UtcDateTime::UNIX_EPOCH).unwrap(),
+            FileTime::try_from(time::Timestamp::UNIX_EPOCH).unwrap(),
             FileTime::UNIX_EPOCH
         );
         assert_eq!(
@@ -640,15 +640,15 @@ mod tests {
     #[test]
     fn try_from_file_time_to_time_timestamp() {
         assert_eq!(
-            UtcDateTime::try_from(FileTime::NT_TIME_EPOCH).unwrap(),
+            time::Timestamp::try_from(FileTime::NT_TIME_EPOCH).unwrap(),
             timestamp!(1601-01-01 00:00:00)
         );
         assert_eq!(
-            UtcDateTime::try_from(FileTime::UNIX_EPOCH).unwrap(),
-            UtcDateTime::UNIX_EPOCH
+            time::Timestamp::try_from(FileTime::UNIX_EPOCH).unwrap(),
+            time::Timestamp::UNIX_EPOCH
         );
         assert_eq!(
-            UtcDateTime::try_from(FileTime::new(2_650_467_743_999_999_999)).unwrap(),
+            time::Timestamp::try_from(FileTime::new(2_650_467_743_999_999_999)).unwrap(),
             timestamp!(9999-12-31 23:59:59.999_999_900)
         );
     }
@@ -656,22 +656,22 @@ mod tests {
     #[cfg(not(feature = "large-dates"))]
     #[test]
     fn try_from_file_time_to_time_timestamp_with_invalid_file_time() {
-        assert!(UtcDateTime::try_from(FileTime::new(2_650_467_744_000_000_000)).is_err());
+        assert!(time::Timestamp::try_from(FileTime::new(2_650_467_744_000_000_000)).is_err());
     }
 
     #[cfg(feature = "large-dates")]
     #[test]
     fn try_from_file_time_to_time_timestamp_with_large_dates() {
         assert_eq!(
-            UtcDateTime::try_from(FileTime::new(2_650_467_744_000_000_000)).unwrap(),
+            time::Timestamp::try_from(FileTime::new(2_650_467_744_000_000_000)).unwrap(),
             timestamp!(+10000-01-01 00:00:00)
         );
         assert_eq!(
-            UtcDateTime::try_from(FileTime::SIGNED_MAX).unwrap(),
+            time::Timestamp::try_from(FileTime::SIGNED_MAX).unwrap(),
             timestamp!(+30828-09-14 02:48:05.477_580_700)
         );
         assert_eq!(
-            UtcDateTime::try_from(FileTime::MAX).unwrap(),
+            time::Timestamp::try_from(FileTime::MAX).unwrap(),
             timestamp!(+60056-05-28 05:36:10.955_161_500)
         );
     }
