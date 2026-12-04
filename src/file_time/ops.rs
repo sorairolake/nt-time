@@ -186,9 +186,9 @@ impl Add<Span> for FileTime {
 
     fn add(self, rhs: Span) -> Self::Output {
         if rhs.is_positive() {
-            self + rhs.abs().try_into().unwrap()
+            self + Duration::try_from(rhs.abs()).unwrap()
         } else {
-            self - rhs.abs().try_into().unwrap()
+            self - Duration::try_from(rhs.abs()).unwrap()
         }
     }
 }
@@ -247,9 +247,9 @@ impl Sub<Span> for FileTime {
 
     fn sub(self, rhs: Span) -> Self::Output {
         if rhs.is_positive() {
-            self - rhs.abs().try_into().unwrap()
+            self - Duration::try_from(rhs.abs()).unwrap()
         } else {
-            self + rhs.abs().try_into().unwrap()
+            self + Duration::try_from(rhs.abs()).unwrap()
         }
     }
 }
@@ -293,7 +293,7 @@ impl Sub<Timestamp> for FileTime {
     type Output = jiff::SignedDuration;
 
     fn sub(self, rhs: Timestamp) -> Self::Output {
-        self.try_into().unwrap() - rhs
+        Timestamp::try_from(self).unwrap() - rhs
     }
 }
 
@@ -302,7 +302,7 @@ impl Sub<FileTime> for Timestamp {
     type Output = jiff::SignedDuration;
 
     fn sub(self, rhs: FileTime) -> Self::Output {
-        self - rhs.try_into().unwrap()
+        self - Self::try_from(rhs).unwrap()
     }
 }
 
