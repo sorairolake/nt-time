@@ -689,7 +689,7 @@ mod tests {
         );
         assert_eq!(
             jiff::Timestamp::try_from(FileTime::new(2_650_466_808_009_999_999)).unwrap(),
-            jiff::Timestamp::MAX - 99.nanoseconds()
+            jiff::Timestamp::MAX - jiff::SignedDuration::from_nanos(99)
         );
     }
 
