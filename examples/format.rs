@@ -18,7 +18,9 @@ struct Opt {
 fn main() -> anyhow::Result<()> {
     let opt = Opt::parse();
 
-    let dt = Timestamp::try_from(opt.time).context("could not convert file time")?;
+    let dt = Timestamp::try_from(opt.time)
+        .map(Timestamp::to_utc)
+        .context("could not convert file time")?;
     println!("{dt}");
     Ok(())
 }
