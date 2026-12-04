@@ -105,8 +105,7 @@ impl TryFrom<time::Timestamp> for FileTime {
     /// assert!(FileTime::try_from(timestamp!(1600-12-31 23:59:59.999_999_900)).is_err());
     /// ```
     ///
-    /// With the `large-dates` feature enabled, returns [`Err`] if
-    /// [`time::Timestamp`] represents after `+60056-05-28 05:36:10.955161500 UTC`:
+    /// With the `large-dates` feature enabled, returns [`Err`] if [`time::Timestamp`] represents after `+60056-05-28 05:36:10.955161500 UTC`:
     ///
     /// ```
     /// # #[cfg(feature = "large-dates")]
