@@ -82,7 +82,10 @@ impl FileTime {
     ///
     /// assert_eq!(FileTime::new(0), FileTime::NT_TIME_EPOCH);
     /// assert_eq!(FileTime::new(116_444_736_000_000_000), FileTime::UNIX_EPOCH);
-    /// assert_eq!(FileTime::new(i64::MAX as u64), FileTime::SIGNED_MAX);
+    /// assert_eq!(
+    ///     FileTime::new(i64::MAX.cast_unsigned()),
+    ///     FileTime::SIGNED_MAX
+    /// );
     /// assert_eq!(FileTime::new(u64::MAX), FileTime::MAX);
     /// ```
     #[must_use]
@@ -99,7 +102,7 @@ impl FileTime {
     ///
     /// assert_eq!(FileTime::NT_TIME_EPOCH.to_raw(), 0);
     /// assert_eq!(FileTime::UNIX_EPOCH.to_raw(), 116_444_736_000_000_000);
-    /// assert_eq!(FileTime::SIGNED_MAX.to_raw(), i64::MAX as u64);
+    /// assert_eq!(FileTime::SIGNED_MAX.to_raw(), i64::MAX.cast_unsigned());
     /// assert_eq!(FileTime::MAX.to_raw(), u64::MAX);
     /// ```
     #[must_use]
@@ -355,10 +358,7 @@ mod tests {
     fn to_raw() {
         assert_eq!(FileTime::NT_TIME_EPOCH.to_raw(), u64::MIN);
         assert_eq!(FileTime::UNIX_EPOCH.to_raw(), 116_444_736_000_000_000);
-        assert_eq!(
-            FileTime::SIGNED_MAX.to_raw(),
-            u64::try_from(i64::MAX).unwrap()
-        );
+        assert_eq!(FileTime::SIGNED_MAX.to_raw(), i64::MAX.cast_unsigned());
         assert_eq!(FileTime::MAX.to_raw(), u64::MAX);
     }
 

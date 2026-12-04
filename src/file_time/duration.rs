@@ -49,7 +49,8 @@ impl FileTime {
         // TODO: use `u128::checked_truncate()` when stable.
         //
         // - <https://github.com/rust-lang/rust/issues/154330>
-        let ft = u64::try_from(duration.as_nanos() / 100)
+        let ft = (duration.as_nanos() / 100)
+            .try_into()
             .map_err(|_| FileTimeRangeErrorKind::Overflow)?;
         Ok(Self::new(ft))
     }
@@ -87,8 +88,10 @@ impl FileTime {
         // TODO: use `u128::checked_cast_signed()` when stable.
         //
         // - <https://github.com/rust-lang/rust/issues/154650>
-        let ts =
-            i128::try_from(duration.as_nanos()).map_err(|_| FileTimeRangeErrorKind::Overflow)?;
+        let ts = duration
+            .as_nanos()
+            .try_into()
+            .map_err(|_| FileTimeRangeErrorKind::Overflow)?;
         Self::from_unix_time_nanos(ts)
     }
 
@@ -158,7 +161,7 @@ impl FileTime {
         // TODO: use `i128::checked_cast_unsigned()` when stable.
         //
         // - <https://github.com/rust-lang/rust/issues/154650>
-        u128::try_from(ts).map(Duration::from_nanos_u128).ok()
+        ts.try_into().map(Duration::from_nanos_u128).ok()
     }
 }
 

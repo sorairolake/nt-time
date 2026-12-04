@@ -21,22 +21,13 @@
 //! ```
 //! use core::time::Duration;
 //!
-//! use nt_time::{
-//!     FileTime,
-//!     time::{UtcDateTime, macros::utc_datetime},
-//! };
+//! use nt_time::{FileTime, time::macros::utc_datetime};
 //!
 //! let ft = FileTime::NT_TIME_EPOCH;
-//! assert_eq!(
-//!     UtcDateTime::try_from(ft),
-//!     Ok(utc_datetime!(1601-01-01 00:00:00))
-//! );
+//! assert_eq!(ft.try_into(), Ok(utc_datetime!(1601-01-01 00:00:00)));
 //!
 //! let ft = ft + Duration::from_hours(3_234_576);
-//! assert_eq!(
-//!     UtcDateTime::try_from(ft),
-//!     Ok(utc_datetime!(1970-01-01 00:00:00))
-//! );
+//! assert_eq!(ft.try_into(), Ok(utc_datetime!(1970-01-01 00:00:00)));
 //! assert_eq!(ft.to_raw(), 116_444_736_000_000_000);
 //! ```
 //!

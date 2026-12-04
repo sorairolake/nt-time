@@ -71,7 +71,9 @@ pub fn serialize<S: Serializer>(ft: &FileTime, serializer: S) -> Result<S::Ok, S
 ///
 /// [ISO 8601 representation]: https://www.iso.org/iso-8601-date-and-time-format.html
 pub fn deserialize<'de, D: Deserializer<'de>>(deserializer: D) -> Result<FileTime, D::Error> {
-    FileTime::try_from(iso8601::deserialize(deserializer).map(UtcDateTime::from)?)
+    iso8601::deserialize(deserializer)
+        .map(UtcDateTime::from)?
+        .try_into()
         .map_err(D::Error::custom)
 }
 

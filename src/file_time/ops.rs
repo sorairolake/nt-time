@@ -48,7 +48,7 @@ impl FileTime {
         // TODO: use `u128::checked_truncate()` when stable.
         //
         // - <https://github.com/rust-lang/rust/issues/154330>
-        let duration = u64::try_from(rhs.as_nanos() / 100).ok()?;
+        let duration = (rhs.as_nanos() / 100).try_into().ok()?;
         self.to_raw().checked_add(duration).map(Self::new)
     }
 
@@ -86,7 +86,7 @@ impl FileTime {
         // TODO: use `u128::checked_truncate()` when stable.
         //
         // - <https://github.com/rust-lang/rust/issues/154330>
-        let duration = u64::try_from(rhs.as_nanos() / 100).ok()?;
+        let duration = (rhs.as_nanos() / 100).try_into().ok()?;
         self.to_raw().checked_sub(duration).map(Self::new)
     }
 
@@ -1165,7 +1165,7 @@ mod tests {
         );
         assert_eq!(
             (SystemTime::UNIX_EPOCH + Duration::new(910_692_730_085, 477_580_700))
-                - FileTime::new(u64::try_from(i64::MAX).unwrap() - 1),
+                - FileTime::new(i64::MAX.cast_unsigned() - 1),
             Duration::from_nanos(100)
         );
         assert_eq!(
@@ -1179,7 +1179,7 @@ mod tests {
     #[test]
     #[should_panic]
     fn sub_file_time_from_system_time_with_overflow() {
-        let _ = FileTime::new(u64::try_from(i64::MAX).unwrap() - 1)
+        let _ = FileTime::new(i64::MAX.cast_unsigned() - 1)
             - (SystemTime::UNIX_EPOCH + Duration::new(910_692_730_085, 477_580_700));
     }
 
