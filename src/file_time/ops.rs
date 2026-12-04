@@ -259,7 +259,7 @@ impl Sub<SystemTime> for FileTime {
     type Output = Duration;
 
     fn sub(self, rhs: SystemTime) -> Self::Output {
-        SystemTime::from(self).duration_since(rhs).unwrap()
+        self.into().duration_since(rhs).unwrap()
     }
 }
 
