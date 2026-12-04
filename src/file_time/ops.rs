@@ -48,7 +48,7 @@ impl FileTime {
         // TODO: use `u128::checked_truncate()` when stable.
         //
         // - <https://github.com/rust-lang/rust/issues/154330>
-        let duration = u64::try_from(rhs.as_nanos() / 100).ok()?;
+        let duration = (rhs.as_nanos() / 100).try_into().ok()?;
         self.to_raw().checked_add(duration).map(Self::new)
     }
 
@@ -86,7 +86,7 @@ impl FileTime {
         // TODO: use `u128::checked_truncate()` when stable.
         //
         // - <https://github.com/rust-lang/rust/issues/154330>
-        let duration = u64::try_from(rhs.as_nanos() / 100).ok()?;
+        let duration = (rhs.as_nanos() / 100).try_into().ok()?;
         self.to_raw().checked_sub(duration).map(Self::new)
     }
 
