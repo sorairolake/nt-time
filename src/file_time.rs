@@ -499,7 +499,7 @@ mod tests {
     #[cfg(feature = "std")]
     #[proptest]
     fn from_high_low_roundtrip(high: u32, low: u32) {
-        let raw = (u64::from(high) << u32::BITS) | low.into();
+        let raw = (u64::from(high) << u32::BITS) | u64::from(low);
         prop_assert_eq!(FileTime::from_high_low(high, low), FileTime::new(raw));
     }
 
