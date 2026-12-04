@@ -113,7 +113,8 @@ impl FileTime {
         let duration = secs
             .checked_add(UNIX_EPOCH_AS_FILE_TIME_SECS)
             .ok_or(FileTimeRangeErrorKind::Overflow)?;
-        let ft = u64::try_from(duration)
+        let ft = duration
+            .try_into()
             .map_err(|_| FileTimeRangeErrorKind::Negative)?
             .checked_mul(FILE_TIMES_PER_SEC)
             .ok_or(FileTimeRangeErrorKind::Overflow)?;
@@ -240,7 +241,7 @@ impl FileTime {
         let duration = nanos
             .checked_add(UNIX_EPOCH_AS_FILE_TIME_NANOS)
             .ok_or(FileTimeRangeErrorKind::Overflow)?;
-        let ft = u64::try_from(duration.div_euclid(100)).map_err(|_| {
+        let ft = duration.div_euclid(100).try_into().map_err(|_| {
             if duration.is_negative() {
                 FileTimeRangeErrorKind::Negative
             } else {
