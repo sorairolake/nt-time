@@ -69,3 +69,7 @@ pedantic = { level = "warn", priority = -1 }
 missing_debug_implementations = "deny"
 rust_2018_idioms = { level = "warn", priority = -1 }
 unsafe_code = "forbid"
+
+[patch.crates-io.time]
+git = "https://github.com/time-rs/time.git"
+branch = "main"
