@@ -329,7 +329,7 @@ mod tests {
     use proptest::{prop_assert, prop_assert_eq, prop_assert_ne};
     #[cfg(feature = "std")]
     use test_strategy::proptest;
-    use time::macros::utc_datetime;
+    use time::macros::timestamp;
 
     use super::*;
 
@@ -1204,51 +1204,51 @@ mod tests {
     }
 
     #[test]
-    fn sub_utc_date_time_from_file_time() {
+    fn sub_time_timestamp_from_file_time() {
         assert_eq!(
             FileTime::new(2_650_467_743_999_999_999)
-                - utc_datetime!(9999-12-31 23:59:59.999_999_900),
+                - timestamp!(9999-12-31 23:59:59.999_999_900),
             time::SignedDuration::ZERO
         );
         assert_eq!(
             FileTime::new(2_650_467_743_999_999_999)
-                - (utc_datetime!(9999-12-31 23:59:59.999_999_900)
+                - (timestamp!(9999-12-31 23:59:59.999_999_900)
                     - time::SignedDuration::nanoseconds(1)),
             time::SignedDuration::nanoseconds(1)
         );
         assert_eq!(
             FileTime::new(2_650_467_743_999_999_999)
-                - (utc_datetime!(9999-12-31 23:59:59.999_999_900)
+                - (timestamp!(9999-12-31 23:59:59.999_999_900)
                     - time::SignedDuration::nanoseconds(99)),
             time::SignedDuration::nanoseconds(99)
         );
         assert_eq!(
             FileTime::new(2_650_467_743_999_999_999)
-                - (utc_datetime!(9999-12-31 23:59:59.999_999_900)
+                - (timestamp!(9999-12-31 23:59:59.999_999_900)
                     - time::SignedDuration::nanoseconds(100)),
             time::SignedDuration::nanoseconds(100)
         );
         assert_eq!(
-            FileTime::new(2_650_467_743_999_999_999) - utc_datetime!(1601-01-01 00:00:00),
+            FileTime::new(2_650_467_743_999_999_999) - timestamp!(1601-01-01 00:00:00),
             time::SignedDuration::new(265_046_774_399, 999_999_900)
         );
     }
 
     #[test]
-    fn sub_file_time_from_utc_date_time() {
+    fn sub_file_time_from_time_timestamp() {
         assert_eq!(
-            utc_datetime!(9999-12-31 23:59:59.999_999_900)
+            timestamp!(9999-12-31 23:59:59.999_999_900)
                 - FileTime::new(2_650_467_743_999_999_999),
             time::SignedDuration::ZERO
         );
         assert_eq!(
-            utc_datetime!(9999-12-31 23:59:59.999_999_900)
+            timestamp!(9999-12-31 23:59:59.999_999_900)
                 - (FileTime::new(2_650_467_743_999_999_999)
                     - time::SignedDuration::nanoseconds(100)),
             time::SignedDuration::nanoseconds(100)
         );
         assert_eq!(
-            utc_datetime!(9999-12-31 23:59:59.999_999_900) - FileTime::NT_TIME_EPOCH,
+            timestamp!(9999-12-31 23:59:59.999_999_900) - FileTime::NT_TIME_EPOCH,
             time::SignedDuration::new(265_046_774_399, 999_999_900)
         );
     }

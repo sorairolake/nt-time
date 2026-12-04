@@ -18,11 +18,11 @@ impl FileTime {
     /// # Examples
     ///
     /// ```
-    /// use nt_time::{FileTime, time::macros::utc_datetime};
+    /// use nt_time::{FileTime, time::macros::timestamp};
     ///
     /// assert_eq!(
     ///     FileTime::NT_TIME_EPOCH,
-    ///     utc_datetime!(1601-01-01 00:00:00).try_into().unwrap()
+    ///     timestamp!(1601-01-01 00:00:00).try_into().unwrap()
     /// );
     /// ```
     ///
@@ -37,11 +37,11 @@ impl FileTime {
     /// # Examples
     ///
     /// ```
-    /// use nt_time::{FileTime, time::macros::utc_datetime};
+    /// use nt_time::{FileTime, time::macros::timestamp};
     ///
     /// assert_eq!(
     ///     FileTime::UNIX_EPOCH,
-    ///     utc_datetime!(1970-01-01 00:00:00).try_into().unwrap()
+    ///     timestamp!(1970-01-01 00:00:00).try_into().unwrap()
     /// );
     /// ```
     ///
@@ -59,11 +59,11 @@ impl FileTime {
     /// ```
     /// # #[cfg(feature = "large-dates")]
     /// # {
-    /// use nt_time::{FileTime, time::macros::utc_datetime};
+    /// use nt_time::{FileTime, time::macros::timestamp};
     ///
     /// assert_eq!(
     ///     FileTime::SIGNED_MAX,
-    ///     utc_datetime!(+30828-09-14 02:48:05.477_580_700)
+    ///     timestamp!(+30828-09-14 02:48:05.477_580_700)
     ///         .try_into()
     ///         .unwrap()
     /// );
@@ -85,11 +85,11 @@ impl FileTime {
     /// ```
     /// # #[cfg(feature = "large-dates")]
     /// # {
-    /// use nt_time::{FileTime, time::macros::utc_datetime};
+    /// use nt_time::{FileTime, time::macros::timestamp};
     ///
     /// assert_eq!(
     ///     FileTime::MAX,
-    ///     utc_datetime!(+60056-05-28 05:36:10.955_161_500)
+    ///     timestamp!(+60056-05-28 05:36:10.955_161_500)
     ///         .try_into()
     ///         .unwrap()
     /// );
@@ -103,7 +103,7 @@ impl FileTime {
 
 #[cfg(test)]
 mod tests {
-    use time::{UtcDateTime, macros::utc_datetime};
+    use time::{UtcDateTime, macros::timestamp};
 
     use super::*;
 
@@ -111,7 +111,7 @@ mod tests {
     fn nt_time_epoch() {
         assert_eq!(
             FileTime::NT_TIME_EPOCH,
-            utc_datetime!(1601-01-01 00:00:00).try_into().unwrap()
+            timestamp!(1601-01-01 00:00:00).try_into().unwrap()
         );
         assert_eq!(FileTime::NT_TIME_EPOCH.to_raw(), u64::MIN);
     }
@@ -130,7 +130,7 @@ mod tests {
         #[cfg(feature = "large-dates")]
         assert_eq!(
             FileTime::SIGNED_MAX,
-            utc_datetime!(+30828-09-14 02:48:05.477_580_700)
+            timestamp!(+30828-09-14 02:48:05.477_580_700)
                 .try_into()
                 .unwrap()
         );
@@ -142,7 +142,7 @@ mod tests {
         #[cfg(feature = "large-dates")]
         assert_eq!(
             FileTime::MAX,
-            utc_datetime!(+60056-05-28 05:36:10.955_161_500)
+            timestamp!(+60056-05-28 05:36:10.955_161_500)
                 .try_into()
                 .unwrap()
         );
