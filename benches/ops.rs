@@ -10,12 +10,7 @@ use core::time::Duration;
 #[cfg(feature = "std")]
 use std::time::SystemTime;
 
-#[cfg(feature = "jiff")]
-use jiff::ToSpan;
-use nt_time::{
-    FileTime,
-    time::{SignedDuration, macros::utc_datetime},
-};
+use nt_time::{FileTime, time::macros::utc_datetime};
 use test::Bencher;
 
 #[bench]
@@ -45,24 +40,24 @@ fn add_std_duration(b: &mut Bencher) {
 
 #[bench]
 fn add_positive_time_signed_duration(b: &mut Bencher) {
-    b.iter(|| FileTime::NT_TIME_EPOCH + SignedDuration::nanoseconds(100));
+    b.iter(|| FileTime::NT_TIME_EPOCH + time::SignedDuration::nanoseconds(100));
 }
 
 #[bench]
 fn add_negative_time_signed_duration(b: &mut Bencher) {
-    b.iter(|| FileTime::MAX + -SignedDuration::nanoseconds(100));
+    b.iter(|| FileTime::MAX + time::SignedDuration::nanoseconds(-100));
 }
 
 #[cfg(feature = "jiff")]
 #[bench]
-fn add_positive_jiff_span(b: &mut Bencher) {
-    b.iter(|| FileTime::NT_TIME_EPOCH + 100.nanoseconds());
+fn add_positive_jiff_signed_duration(b: &mut Bencher) {
+    b.iter(|| FileTime::NT_TIME_EPOCH + jiff::SignedDuration::from_nanos(100));
 }
 
 #[cfg(feature = "jiff")]
 #[bench]
-fn add_negative_jiff_span(b: &mut Bencher) {
-    b.iter(|| FileTime::MAX + -(100.nanoseconds()));
+fn add_negative_jiff_signed_duration(b: &mut Bencher) {
+    b.iter(|| FileTime::MAX + jiff::SignedDuration::from_nanos(-100));
 }
 
 #[bench]
@@ -77,24 +72,24 @@ fn sub_std_duration(b: &mut Bencher) {
 
 #[bench]
 fn sub_positive_time_signed_duration(b: &mut Bencher) {
-    b.iter(|| FileTime::MAX - SignedDuration::nanoseconds(100));
+    b.iter(|| FileTime::MAX - time::SignedDuration::nanoseconds(100));
 }
 
 #[bench]
 fn sub_negative_time_signed_duration(b: &mut Bencher) {
-    b.iter(|| FileTime::NT_TIME_EPOCH - -SignedDuration::nanoseconds(100));
+    b.iter(|| FileTime::NT_TIME_EPOCH - time::SignedDuration::nanoseconds(-100));
 }
 
 #[cfg(feature = "jiff")]
 #[bench]
-fn sub_positive_jiff_span(b: &mut Bencher) {
-    b.iter(|| FileTime::MAX - 100.nanoseconds());
+fn sub_positive_jiff_signed_duration(b: &mut Bencher) {
+    b.iter(|| FileTime::MAX - jiff::SignedDuration::from_nanos(100));
 }
 
 #[cfg(feature = "jiff")]
 #[bench]
-fn sub_negative_jiff_span(b: &mut Bencher) {
-    b.iter(|| FileTime::NT_TIME_EPOCH - -(100.nanoseconds()));
+fn sub_negative_jiff_signed_duration(b: &mut Bencher) {
+    b.iter(|| FileTime::NT_TIME_EPOCH - jiff::SignedDuration::from_nanos(-100));
 }
 
 #[cfg(feature = "std")]
@@ -137,5 +132,7 @@ fn sub_jiff_timestamp_from_file_time(b: &mut Bencher) {
 #[cfg(feature = "jiff")]
 #[bench]
 fn sub_file_time_from_jiff_timestamp(b: &mut Bencher) {
-    b.iter(|| (jiff::Timestamp::MAX - 99.nanoseconds()) - FileTime::NT_TIME_EPOCH);
+    b.iter(|| {
+        (jiff::Timestamp::MAX - jiff::SignedDuration::from_nanos(99)) - FileTime::NT_TIME_EPOCH
+    });
 }

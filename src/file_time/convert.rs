@@ -372,7 +372,7 @@ mod tests {
     #[cfg(feature = "dos-date-time")]
     use dos_date_time::{Date, Time};
     #[cfg(feature = "jiff")]
-    use jiff::ToSpan;
+    use jiff::SignedDuration;
     #[cfg(feature = "std")]
     use proptest::prop_assert_eq;
     #[cfg(feature = "std")]
@@ -689,7 +689,7 @@ mod tests {
         );
         assert_eq!(
             jiff::Timestamp::try_from(FileTime::new(2_650_466_808_009_999_999)).unwrap(),
-            jiff::Timestamp::MAX - 99.nanoseconds()
+            jiff::Timestamp::MAX - SignedDuration::from_nanos(99)
         );
     }
 

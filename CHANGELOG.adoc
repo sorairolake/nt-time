@@ -28,6 +28,8 @@ project adheres to https://semver.org/[Semantic Versioning].
 * Bump `jiff` to v1.0.0 ({pull-request-url}/579[#579])
 * Change the output type of `Sub` between `FileTime` and `jiff::Timestamp`
   from `jiff::Span` to `jiff::SignedDuration` ({pull-request-url}/579[#579])
+* Replace `jiff::SignedDuration` with `jiff::Span` in operations
+  ({pull-request-url}/635[#635])
 
 === Removed
 
