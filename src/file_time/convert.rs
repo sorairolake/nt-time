@@ -137,17 +137,17 @@ impl TryFrom<jiff::Timestamp> for FileTime {
     /// use nt_time::{FileTime, jiff::Timestamp};
     ///
     /// assert_eq!(
-    ///     FileTime::try_from(jiff::Timestamp::from_second(-11_644_473_600).unwrap()),
+    ///     FileTime::try_from(Timestamp::from_second(-11_644_473_600).unwrap()),
     ///     Ok(FileTime::NT_TIME_EPOCH)
     /// );
     /// assert_eq!(
-    ///     FileTime::try_from(jiff::Timestamp::UNIX_EPOCH),
+    ///     FileTime::try_from(Timestamp::UNIX_EPOCH),
     ///     Ok(FileTime::UNIX_EPOCH)
     /// );
     ///
     /// // Before `1601-01-01 00:00:00 UTC`.
     /// assert!(
-    ///     FileTime::try_from(jiff::Timestamp::from_nanosecond(-11_644_473_600_000_000_001).unwrap())
+    ///     FileTime::try_from(Timestamp::from_nanosecond(-11_644_473_600_000_000_001).unwrap())
     ///         .is_err()
     /// );
     /// ```
@@ -305,15 +305,15 @@ impl TryFrom<FileTime> for jiff::Timestamp {
     /// use nt_time::{FileTime, jiff::Timestamp};
     ///
     /// assert_eq!(
-    ///     jiff::Timestamp::try_from(FileTime::NT_TIME_EPOCH).unwrap(),
-    ///     jiff::Timestamp::from_second(-11_644_473_600).unwrap()
+    ///     Timestamp::try_from(FileTime::NT_TIME_EPOCH).unwrap(),
+    ///     Timestamp::from_second(-11_644_473_600).unwrap()
     /// );
     /// assert_eq!(
-    ///     jiff::Timestamp::try_from(FileTime::UNIX_EPOCH).unwrap(),
-    ///     jiff::Timestamp::UNIX_EPOCH
+    ///     Timestamp::try_from(FileTime::UNIX_EPOCH).unwrap(),
+    ///     Timestamp::UNIX_EPOCH
     /// );
     ///
-    /// assert!(jiff::Timestamp::try_from(FileTime::MAX).is_err());
+    /// assert!(Timestamp::try_from(FileTime::MAX).is_err());
     /// ```
     fn try_from(ft: FileTime) -> Result<Self, Self::Error> {
         Self::from_nanosecond(ft.to_unix_time_nanos())
