@@ -399,7 +399,7 @@ impl FileTime {
         // TODO: use `u64::strict_cast()` when stable.
         //
         // - <https://github.com/rust-lang/rust/issues/157388>
-        (self.to_raw() as i128 * 100) - UNIX_EPOCH_AS_FILE_TIME_NANOS
+        ((self.to_raw() as i128) * 100) - UNIX_EPOCH_AS_FILE_TIME_NANOS
     }
 }
 
