@@ -30,6 +30,8 @@ project adheres to https://semver.org/[Semantic Versioning].
   from `jiff::Span` to `jiff::SignedDuration` ({pull-request-url}/579[#579])
 * Replace `jiff::SignedDuration` with `jiff::Span` in operations
   ({pull-request-url}/635[#635])
+* Replace `time::UtcDateTime` with `time::Timestamp`
+  ({pull-request-url}/637[#637])
 
 === Removed
 
