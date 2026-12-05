@@ -182,8 +182,7 @@ impl From<DateTime> for FileTime {
     /// ```
     fn from(dt: DateTime) -> Self {
         let dt = PlainDateTime::from(dt).as_utc();
-        let ts = time::Timestamp::from(dt);
-        ts.try_into().unwrap()
+        time::Timestamp::from(dt).try_into().unwrap()
     }
 }
 
