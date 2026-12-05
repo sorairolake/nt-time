@@ -124,7 +124,7 @@ impl FileTime {
         // TODO: use `u64::widen()` when stable.
         //
         // - <https://github.com/rust-lang/rust/issues/154330>
-        Duration::from_nanos_u128(self.to_raw() as u128 * 100)
+        Duration::from_nanos_u128((self.to_raw() as u128) * 100)
     }
 
     /// Returns this `FileTime` as a [`Duration`] since
