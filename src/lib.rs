@@ -21,13 +21,13 @@
 //! ```
 //! use core::time::Duration;
 //!
-//! use nt_time::{FileTime, time::macros::utc_datetime};
+//! use nt_time::{FileTime, time::macros::timestamp};
 //!
 //! let ft = FileTime::NT_TIME_EPOCH;
-//! assert_eq!(ft.try_into(), Ok(utc_datetime!(1601-01-01 00:00:00)));
+//! assert_eq!(ft.try_into(), Ok(timestamp!(1601-01-01 00:00:00)));
 //!
 //! let ft = ft + Duration::from_hours(3_234_576);
-//! assert_eq!(ft.try_into(), Ok(utc_datetime!(1970-01-01 00:00:00)));
+//! assert_eq!(ft.try_into(), Ok(timestamp!(1970-01-01 00:00:00)));
 //! assert_eq!(ft.to_raw(), 116_444_736_000_000_000);
 //! ```
 //!
@@ -41,14 +41,14 @@
 //! ```
 //! use nt_time::{
 //!     FileTime,
-//!     time::{UtcDateTime, macros::utc_datetime},
+//!     time::{Timestamp, macros::timestamp},
 //! };
 //!
-//! let dt = utc_datetime!(1970-01-01 00:00:00);
-//! assert_eq!(dt, UtcDateTime::UNIX_EPOCH);
+//! let ts = timestamp!(1970-01-01 00:00:00);
+//! assert_eq!(ts, Timestamp::UNIX_EPOCH);
 //!
 //! // Convert to a `FileTime`.
-//! let ft = FileTime::from_unix_time_secs(dt.unix_timestamp()).unwrap();
+//! let ft = FileTime::from_unix_time_secs(ts.as_seconds()).unwrap();
 //! assert_eq!(ft, FileTime::UNIX_EPOCH);
 //!
 //! // Back to Unix time.
@@ -88,12 +88,12 @@
 //! [`time::UtcDateTime`].
 //!
 //! ```
-//! use nt_time::{FileTime, time::UtcDateTime};
+//! use nt_time::{FileTime, time::Timestamp};
 //!
 //! let ft = FileTime::NT_TIME_EPOCH;
 //! assert_eq!(format!("{ft}"), "0");
 //!
-//! let dt = UtcDateTime::try_from(ft).unwrap();
+//! let dt = Timestamp::try_from(ft).map(Timestamp::to_utc).unwrap();
 //! assert_eq!(format!("{dt}"), "1601-01-01 0:00:00.0 +00");
 //! ```
 //!
