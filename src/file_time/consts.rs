@@ -72,6 +72,9 @@ impl FileTime {
     ///
     /// [`FileTimeToSystemTime`]: https://learn.microsoft.com/en-us/windows/win32/api/timezoneapi/nf-timezoneapi-filetimetosystemtime
     /// [Win32 API]: https://learn.microsoft.com/en-us/windows/win32/
+    // TODO: use `i64::strict_cast_unsigned()` when stable.
+    //
+    // - <https://github.com/rust-lang/rust/issues/154650>
     pub const SIGNED_MAX: Self = Self::new(i64::MAX.cast_unsigned());
 
     /// The largest value that can be represented by the file time.
