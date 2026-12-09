@@ -19,7 +19,6 @@ mod rand;
 mod serde;
 mod unix_time;
 
-use core::mem;
 #[cfg(feature = "std")]
 use std::time::SystemTime;
 
@@ -130,7 +129,7 @@ impl FileTime {
     /// assert_eq!(FileTime::from_be_bytes([u8::MAX; 8]), FileTime::MAX);
     /// ```
     #[must_use]
-    pub const fn from_be_bytes(bytes: [u8; mem::size_of::<Self>()]) -> Self {
+    pub const fn from_be_bytes(bytes: [u8; size_of::<Self>()]) -> Self {
         Self::new(u64::from_be_bytes(bytes))
     }
 
@@ -154,7 +153,7 @@ impl FileTime {
     /// assert_eq!(FileTime::from_le_bytes([u8::MAX; 8]), FileTime::MAX);
     /// ```
     #[must_use]
-    pub const fn from_le_bytes(bytes: [u8; mem::size_of::<Self>()]) -> Self {
+    pub const fn from_le_bytes(bytes: [u8; size_of::<Self>()]) -> Self {
         Self::new(u64::from_le_bytes(bytes))
     }
 
@@ -178,7 +177,7 @@ impl FileTime {
     /// assert_eq!(FileTime::MAX.to_be_bytes(), [u8::MAX; 8]);
     /// ```
     #[must_use]
-    pub const fn to_be_bytes(self) -> [u8; mem::size_of::<Self>()] {
+    pub const fn to_be_bytes(self) -> [u8; size_of::<Self>()] {
         self.to_raw().to_be_bytes()
     }
 
@@ -202,7 +201,7 @@ impl FileTime {
     /// assert_eq!(FileTime::MAX.to_le_bytes(), [u8::MAX; 8]);
     /// ```
     #[must_use]
-    pub const fn to_le_bytes(self) -> [u8; mem::size_of::<Self>()] {
+    pub const fn to_le_bytes(self) -> [u8; size_of::<Self>()] {
         self.to_raw().to_le_bytes()
     }
 
@@ -294,13 +293,13 @@ mod tests {
     use super::*;
 
     #[test]
-    fn size_of() {
-        assert_eq!(mem::size_of::<FileTime>(), mem::size_of::<u64>());
+    fn size_of_file_time() {
+        assert_eq!(size_of::<FileTime>(), size_of::<u64>());
     }
 
     #[test]
-    fn align_of() {
-        assert_eq!(mem::align_of::<FileTime>(), mem::align_of::<u64>());
+    fn align_of_file_time() {
+        assert_eq!(align_of::<FileTime>(), align_of::<u64>());
     }
 
     #[test]
@@ -386,7 +385,7 @@ mod tests {
 
     #[cfg(feature = "std")]
     #[proptest]
-    fn from_be_bytes_roundtrip(bytes: [u8; mem::size_of::<FileTime>()]) {
+    fn from_be_bytes_roundtrip(bytes: [u8; size_of::<FileTime>()]) {
         prop_assert_eq!(
             FileTime::from_be_bytes(bytes),
             FileTime::new(u64::from_be_bytes(bytes))
@@ -417,7 +416,7 @@ mod tests {
 
     #[cfg(feature = "std")]
     #[proptest]
-    fn from_le_bytes_roundtrip(bytes: [u8; mem::size_of::<FileTime>()]) {
+    fn from_le_bytes_roundtrip(bytes: [u8; size_of::<FileTime>()]) {
         prop_assert_eq!(
             FileTime::from_le_bytes(bytes),
             FileTime::new(u64::from_le_bytes(bytes))
