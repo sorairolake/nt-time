@@ -293,12 +293,12 @@ mod tests {
     use super::*;
 
     #[test]
-    fn size_of() {
+    fn size_of_file_time() {
         assert_eq!(size_of::<FileTime>(), size_of::<u64>());
     }
 
     #[test]
-    fn align_of() {
+    fn align_of_file_time() {
         assert_eq!(align_of::<FileTime>(), align_of::<u64>());
     }
 
