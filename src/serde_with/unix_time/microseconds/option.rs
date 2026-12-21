@@ -74,8 +74,6 @@ pub fn deserialize<'de, D: Deserializer<'de>>(
 #[cfg(test)]
 mod tests {
     use core::time::Duration;
-    #[cfg(feature = "std")]
-    use std::string::String;
 
     #[cfg(feature = "std")]
     use proptest::{prop_assert_eq, prop_assume};
