@@ -9,9 +9,6 @@
 #[cfg(test)]
 mod tests {
     #[cfg(feature = "std")]
-    use std::string::String;
-
-    #[cfg(feature = "std")]
     use proptest::prop_assert_eq;
     use serde::{Deserialize, Serialize};
     use serde_test::Token;
