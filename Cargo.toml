@@ -43,7 +43,7 @@ rand = { version = "0.10.4", default-features = false, optional = true }
 time = { version = "0.3.55", default-features = false }
 
 [dependencies.serde]
-version = "1.0.229"
+version = "1.0.230"
 default-features = false
 features = ["derive"]
 optional = true
