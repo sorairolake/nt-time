@@ -40,6 +40,10 @@ const FILE_TIMES_PER_SEC: u64 = 10_000_000;
 /// This represents the same value as the [`FILETIME`] structure of the [Win32
 /// API], which represents a 64-bit unsigned integer value.
 ///
+/// # Layout
+///
+/// `FileTime` is guaranteed to have the same layout and ABI as [`u64`].
+///
 /// [Windows file time]: https://learn.microsoft.com/en-us/windows/win32/sysinfo/file-times
 /// [NTFS]: https://en.wikipedia.org/wiki/NTFS
 /// [SMB]: https://en.wikipedia.org/wiki/Server_Message_Block
