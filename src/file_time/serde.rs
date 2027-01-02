@@ -29,8 +29,8 @@ mod tests {
     #[test]
     fn deserialize_error() {
         serde_test::assert_de_tokens_error::<FileTime>(
-            &[Token::NewtypeStruct { name: "FileTime" },],
-            r#"invalid type: string "FileTime", expected u64"#,
+            &[Token::NewtypeStruct { name: "FileTime" }],
+            r#"invalid type: newtype struct, expected u64"#,
         );
         serde_test::assert_de_tokens_error::<FileTime>(
             &[Token::Bool(bool::default())],
@@ -59,12 +59,12 @@ mod tests {
     #[test]
     fn deserialize_optional_error() {
         serde_test::assert_de_tokens_error::<Option<FileTime>>(
-            &[Token::NewtypeStruct { name: "FileTime" },],
-            r#"invalid type: string "FileTime", expected option"#,
+            &[Token::NewtypeStruct { name: "FileTime" }],
+            r#"invalid type: newtype struct, expected option"#,
         );
         serde_test::assert_de_tokens_error::<Option<FileTime>>(
-            &[Token::Some, Token::NewtypeStruct { name: "FileTime" },],
-            r#"invalid type: string "FileTime", expected u64"#,
+            &[Token::Some, Token::NewtypeStruct { name: "FileTime" }],
+            r#"invalid type: newtype struct, expected u64"#,
         );
         serde_test::assert_de_tokens_error::<Option<FileTime>>(
             &[Token::Some, Token::Bool(bool::default())],
