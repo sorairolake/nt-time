@@ -84,7 +84,7 @@ mod tests {
                 Token::Str("time"),
                 Token::BorrowedStr("FileTime"),
             ],
-            r#"invalid type: string "FileTime", expected tuple struct FileTime"#,
+            r#"invalid type: string "FileTime", expected u64"#,
         );
         serde_test::assert_de_tokens_error::<Test>(
             &[
@@ -194,7 +194,7 @@ mod tests {
                 Token::Some,
                 Token::BorrowedStr("FileTime"),
             ],
-            r#"invalid type: string "FileTime", expected tuple struct FileTime"#,
+            r#"invalid type: string "FileTime", expected u64"#,
         );
         serde_test::assert_de_tokens_error::<TestOption>(
             &[
