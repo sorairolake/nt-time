@@ -6,7 +6,6 @@
 //!
 //! [Windows file time]: https://learn.microsoft.com/en-us/windows/win32/sysinfo/file-times
 
-mod cmp;
 mod consts;
 mod convert;
 mod duration;
@@ -15,17 +14,15 @@ mod from_str;
 mod ops;
 #[cfg(feature = "rand")]
 mod rand;
-#[cfg(feature = "serde")]
-mod serde;
 mod unix_time;
 
 #[cfg(feature = "std")]
 use std::time::SystemTime;
 
-#[cfg(feature = "serde")]
-use ::serde::{Deserialize, Serialize};
 #[cfg(test)]
 use proptest_derive::Arbitrary;
+#[cfg(feature = "serde")]
+use serde::{Deserialize, Serialize};
 
 const FILE_TIMES_PER_SEC: u64 = 10_000_000;
 
