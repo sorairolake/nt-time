@@ -29,7 +29,7 @@ mod tests {
     #[test]
     fn deserialize_error() {
         serde_test::assert_de_tokens_error::<FileTime>(
-            &[Token::BorrowedStr("FileTime")],
+            &[Token::NewtypeStruct { name: "FileTime" },],
             r#"invalid type: string "FileTime", expected u64"#,
         );
         serde_test::assert_de_tokens_error::<FileTime>(
@@ -59,7 +59,7 @@ mod tests {
     #[test]
     fn deserialize_optional_error() {
         serde_test::assert_de_tokens_error::<Option<FileTime>>(
-            &[Token::BorrowedStr("FileTime")],
+            &[Token::NewtypeStruct { name: "FileTime" },],
             r#"invalid type: string "FileTime", expected option"#,
         );
         serde_test::assert_de_tokens_error::<Option<FileTime>>(
