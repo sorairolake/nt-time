@@ -32,6 +32,8 @@ project adheres to https://semver.org/[Semantic Versioning].
   ({pull-request-url}/635[#635])
 * Replace `time::UtcDateTime` with `time::Timestamp`
   ({pull-request-url}/637[#637])
+* Implement `#[serde(transparent)]` for `FileTime`
+  ({pull-request-url}/672[#672])
 
 === Removed
 
