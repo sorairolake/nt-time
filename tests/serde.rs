@@ -2,6 +2,8 @@
 //
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
+#![cfg(feature = "serde")]
+
 use nt_time::FileTime;
 #[cfg(feature = "std")]
 use proptest::prop_assert_eq;
