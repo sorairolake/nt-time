@@ -63,7 +63,7 @@ mod tests {
             r#"invalid type: string "FileTime", expected option"#,
         );
         serde_test::assert_de_tokens_error::<Option<FileTime>>(
-            &[Token::Some, Token::BorrowedStr("FileTime")],
+            &[Token::Some, Token::NewtypeStruct { name: "FileTime" },],
             r#"invalid type: string "FileTime", expected u64"#,
         );
         serde_test::assert_de_tokens_error::<Option<FileTime>>(
