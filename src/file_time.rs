@@ -54,6 +54,7 @@ const FILE_TIMES_PER_SEC: u64 = 10_000_000;
 #[cfg_attr(feature = "serde", derive(Deserialize, Serialize))]
 #[cfg_attr(test, derive(Arbitrary))]
 #[repr(transparent)]
+#[cfg_attr(feature = "serde", serde(transparent))]
 pub struct FileTime(u64);
 
 impl FileTime {
