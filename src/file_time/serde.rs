@@ -65,18 +65,21 @@ mod tests {
         serde_test::assert_tokens(
             &Some(FileTime::NT_TIME_EPOCH),
             &[
+                Token::Some,
                 Token::U64(u64::MIN),
             ],
         );
         serde_test::assert_tokens(
             &Some(FileTime::UNIX_EPOCH),
             &[
+                Token::Some,
                 Token::U64(116_444_736_000_000_000),
             ],
         );
         serde_test::assert_tokens(
             &Some(FileTime::MAX),
             &[
+                Token::Some,
                 Token::U64(u64::MAX),
             ],
         );
