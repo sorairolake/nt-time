@@ -202,7 +202,7 @@ mod tests {
     fn deserialize_json_roundtrip(raw: u64) {
         let json = format!("{raw}");
         let ft = serde_json::from_str::<FileTime>(&json).unwrap();
-        prop_assert_eq!(ft.time, FileTime::new(raw));
+        prop_assert_eq!(ft, FileTime::new(raw));
     }
 
     #[test]
@@ -234,6 +234,6 @@ mod tests {
             "null".into()
         };
         let ft = serde_json::from_str::<Option<FileTime>>(&json).unwrap();
-        prop_assert_eq!(ft.time, raw.map(FileTime::new));
+        prop_assert_eq!(ft, raw.map(FileTime::new));
     }
 }
