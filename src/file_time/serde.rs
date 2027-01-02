@@ -18,44 +18,26 @@ mod tests {
 
     #[test]
     fn serde() {
-        serde_test::assert_tokens(
-            &FileTime::NT_TIME_EPOCH,
-            &[
-                Token::U64(u64::MIN),
-            ],
-        );
+        serde_test::assert_tokens(&FileTime::NT_TIME_EPOCH, &[Token::U64(u64::MIN)]);
         serde_test::assert_tokens(
             &FileTime::UNIX_EPOCH,
-            &[
-                Token::U64(116_444_736_000_000_000),
-            ],
+            &[Token::U64(116_444_736_000_000_000)],
         );
-        serde_test::assert_tokens(
-            &FileTime::MAX,
-            &[
-                Token::U64(u64::MAX),
-            ],
-        );
+        serde_test::assert_tokens(&FileTime::MAX, &[Token::U64(u64::MAX)]);
     }
 
     #[test]
     fn deserialize_error() {
         serde_test::assert_de_tokens_error::<FileTime>(
-            &[
-                Token::BorrowedStr("FileTime"),
-            ],
+            &[Token::BorrowedStr("FileTime")],
             r#"invalid type: string "FileTime", expected u64"#,
         );
         serde_test::assert_de_tokens_error::<FileTime>(
-            &[
-                Token::Bool(bool::default()),
-            ],
+            &[Token::Bool(bool::default())],
             "invalid type: boolean `false`, expected u64",
         );
         serde_test::assert_de_tokens_error::<FileTime>(
-            &[
-                Token::I64(i64::MIN),
-            ],
+            &[Token::I64(i64::MIN)],
             "invalid value: integer `-9223372036854775808`, expected u64",
         );
     }
@@ -64,60 +46,32 @@ mod tests {
     fn serde_optional() {
         serde_test::assert_tokens(
             &Some(FileTime::NT_TIME_EPOCH),
-            &[
-                Token::Some,
-                Token::U64(u64::MIN),
-            ],
+            &[Token::Some, Token::U64(u64::MIN)],
         );
         serde_test::assert_tokens(
             &Some(FileTime::UNIX_EPOCH),
-            &[
-                Token::Some,
-                Token::U64(116_444_736_000_000_000),
-            ],
+            &[Token::Some, Token::U64(116_444_736_000_000_000)],
         );
-        serde_test::assert_tokens(
-            &Some(FileTime::MAX),
-            &[
-                Token::Some,
-                Token::U64(u64::MAX),
-            ],
-        );
-        serde_test::assert_tokens(
-            &None::<FileTime>,
-            &[
-                Token::None,
-            ],
-        );
+        serde_test::assert_tokens(&Some(FileTime::MAX), &[Token::Some, Token::U64(u64::MAX)]);
+        serde_test::assert_tokens(&None::<FileTime>, &[Token::None]);
     }
 
     #[test]
     fn deserialize_optional_error() {
         serde_test::assert_de_tokens_error::<Option<FileTime>>(
-            &[
-                Token::BorrowedStr("FileTime"),
-            ],
+            &[Token::BorrowedStr("FileTime")],
             r#"invalid type: string "FileTime", expected option"#,
         );
         serde_test::assert_de_tokens_error::<Option<FileTime>>(
-            &[
-                Token::Some,
-                Token::BorrowedStr("FileTime"),
-            ],
+            &[Token::Some, Token::BorrowedStr("FileTime")],
             r#"invalid type: string "FileTime", expected u64"#,
         );
         serde_test::assert_de_tokens_error::<Option<FileTime>>(
-            &[
-                Token::Some,
-                Token::Bool(bool::default()),
-            ],
+            &[Token::Some, Token::Bool(bool::default())],
             "invalid type: boolean `false`, expected u64",
         );
         serde_test::assert_de_tokens_error::<Option<FileTime>>(
-            &[
-                Token::Some,
-                Token::I64(i64::MIN),
-            ],
+            &[Token::Some, Token::I64(i64::MIN)],
             "invalid value: integer `-9223372036854775808`, expected u64",
         );
     }
@@ -125,18 +79,15 @@ mod tests {
     #[test]
     fn serialize_json() {
         assert_eq!(
-            serde_json::to_string(&FileTime::NT_TIME_EPOCH)
-            .unwrap(),
+            serde_json::to_string(&FileTime::NT_TIME_EPOCH).unwrap(),
             "0"
         );
         assert_eq!(
-            serde_json::to_string(&FileTime::UNIX_EPOCH)
-            .unwrap(),
+            serde_json::to_string(&FileTime::UNIX_EPOCH).unwrap(),
             "116444736000000000"
         );
         assert_eq!(
-            serde_json::to_string(&FileTime::MAX)
-            .unwrap(),
+            serde_json::to_string(&FileTime::MAX).unwrap(),
             "18446744073709551615"
         );
     }
@@ -152,24 +103,18 @@ mod tests {
     #[test]
     fn serialize_optional_json() {
         assert_eq!(
-            serde_json::to_string(&Some(FileTime::NT_TIME_EPOCH))
-            .unwrap(),
+            serde_json::to_string(&Some(FileTime::NT_TIME_EPOCH)).unwrap(),
             "0"
         );
         assert_eq!(
-            serde_json::to_string(&Some(FileTime::UNIX_EPOCH))
-            .unwrap(),
+            serde_json::to_string(&Some(FileTime::UNIX_EPOCH)).unwrap(),
             "116444736000000000"
         );
         assert_eq!(
-            serde_json::to_string(&Some(FileTime::MAX))
-            .unwrap(),
+            serde_json::to_string(&Some(FileTime::MAX)).unwrap(),
             "18446744073709551615"
         );
-        assert_eq!(
-            serde_json::to_string(&None::<FileTime>).unwrap(),
-            "null"
-        );
+        assert_eq!(serde_json::to_string(&None::<FileTime>).unwrap(), "null");
     }
 
     #[cfg(feature = "std")]
